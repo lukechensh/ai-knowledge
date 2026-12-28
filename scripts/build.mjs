@@ -62,10 +62,10 @@ const pages=files.map(f=>{
 ${hasToc?`<div class="cols"><nav class="toc" aria-label="本页目录">${toc.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}</nav><article>${body}</article></div>`:body}</main>
 <footer>更新于 ${meta.updated||'2026-12-28'}。没有做过实验的内容一律标为「未验证」。</footer>${hasToc?`<script>
 const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.getElementById(a.hash.slice(1)));
-function mark(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=secs.length-1;links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
-addEventListener('scroll',mark,{passive:true});mark();</script>`:''}${meta.layout==='home'?`<script>
+let held=-1;function mark(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=secs.length-1;if(held>=0)k=held;links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+links.forEach((a,i)=>a.addEventListener('click',()=>{held=i;mark()}));for(const e of ['wheel','touchmove','keydown','pointerdown'])addEventListener(e,()=>{held=-1},{passive:true});addEventListener('scroll',mark,{passive:true});mark();</script>`:''}${meta.layout==='home'?`<script>
 const tabs=[...document.querySelectorAll('.tabs button')],cards=[...document.querySelectorAll('.cards>li')];
-tabs.forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));const on=cards.filter(c=>!(c.hidden=g!=='全部'&&c.dataset.g!==g));cards.forEach(c=>c.classList.remove('solo'));document.querySelector('.cards').classList.toggle('even',g!=='全部');if(on.length%2)on.at(-1).classList.add('solo')}));</script>`:''}</body></html>`;
+tabs.forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g,y=scrollY,ul=document.querySelector('.cards');ul.style.paddingBottom='';tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));const on=cards.filter(c=>!(c.hidden=g!=='全部'&&c.dataset.g!==g));cards.forEach(c=>c.classList.remove('solo'));document.querySelector('.cards').classList.toggle('even',g!=='全部');if(on.length%2)on.at(-1).classList.add('solo');const gap=y+innerHeight-document.documentElement.scrollHeight;if(gap>0)ul.style.paddingBottom=gap+'px';scrollTo({top:y,behavior:'instant'})}));</script>`:''}</body></html>`;
   return {id,html};
 });
 fs.rmSync(out,{recursive:true,force:true});
