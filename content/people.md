@@ -31,6 +31,6 @@ React 核心团队成员，[pstack](https://github.com/cursor/plugins/tree/main/
 | 4 | 风格指南和人工审查 | 跟不上大量改动 |
 | 5 | 验证技能，实际运行并留下证据 | 能证明功能正确，不能证明性能或代码质量 |
 
-**证据**：据一篇[演讲解读](https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/)，她称一个月合并了约 2000 个 PR，同主题帖子的标题写的是 2500。两者都是本人说法，也没有对照。本节的分层内容同样来自这篇解读，我们还没有核对演讲原视频。
+**证据**：原始材料是 [2026-09-21 的 X 帖](https://x.com/poteto/status/2102050467505430555) 和帖内 38 分钟演讲：帖文标题称上月合入 2500 个 PR，[演讲解读](https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/)称她在视频里说约 2000 个。她在 [2026-11-11 AI Engineer CODE 演讲](https://ai.engineer/code/2026/talks/lauren-tan) 又说个人上月约 3000 个、团队约 11000 个、revert 约 0.5%。这些数字都是本人或团队自述，没有对照，也没有独立数据。分层表来自 9 月演讲的五级顺序；11 月演讲改用四层表述（代码与静态检查 → 验证 → 规则文档）。她的公开材料按时间列在[资料时间线](people/lauren-tan.html)。
 
 **最小实验（待运行）**：同一条编码规则，一组只写在提示词里，一组由检查脚本拦截并要求重改，比较最终违规数。
