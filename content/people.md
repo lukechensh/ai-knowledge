@@ -17,7 +17,7 @@ layout: fields
 
 <h2 id="lauren-tan" data-status="未验证">Lauren Tan（poteto）：先有信任，再谈并行</h2>
 
-React 核心团队成员，[pstack](https://github.com/cursor/plugins/tree/main/pstack) 的作者。
+曾在 React 团队开发 React Compiler，2026 年 11 月演讲时任职于 SpaceXSI；[pstack](https://github.com/cursor/plugins/tree/main/pstack) 的作者。
 
 **主张**：产量来自信任，不是来自多开几个 Agent。信任是指没人盯着时，交回来的东西仍然合格。
 
@@ -31,6 +31,6 @@ React 核心团队成员，[pstack](https://github.com/cursor/plugins/tree/main/
 | 4 | 风格指南和人工审查 | 跟不上大量改动 |
 | 5 | 验证技能，实际运行并留下证据 | 能证明功能正确，不能证明性能或代码质量 |
 
-**证据**：原始材料是 [2026-09-21 的 X 帖](https://x.com/poteto/status/2102050467505430555) 和帖内 38 分钟演讲：帖文标题称上月合入 2500 个 PR，[演讲解读](https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/)称她在视频里说约 2000 个。她在 [2026-11-11 AI Engineer CODE 演讲](https://ai.engineer/code/2026/talks/lauren-tan) 又说个人上月约 3000 个、团队约 11000 个、revert 约 0.5%。这些数字都是本人或团队自述，没有对照，也没有独立数据。分层表来自 9 月演讲的五级顺序；11 月演讲改用四层表述（代码与静态检查 → 验证 → 规则文档）。她的公开材料按时间列在[资料时间线](people/lauren-tan.html)。
+**证据**：原始材料是 [2026-09-21 的 X 帖](https://x.com/poteto/status/2102050467505430555) 和帖内 38 分钟演讲：帖文标题称上月合入 2500 个 PR，[演讲解读](https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/)称她在视频里说约 2000 个。她在 [2026-11-11 AI Engineer CODE 演讲](https://ai.engineer/code/2026/talks/lauren-tan) 又说个人上月约 3000 个、团队约 11000 个、revert 约 0.5%。这些数字都是本人或团队自述，没有对照，也没有独立数据。分层表来自 9 月演讲的五级顺序；11 月演讲改用四层表述（代码本身 → 静态检查 → 验证 → 规则文档）。她的公开材料按时间列在[资料时间线](people/lauren-tan.html)。
 
 **最小实验（待运行）**：同一条编码规则，一组只写在提示词里，一组由检查脚本拦截并要求重改，比较最终违规数。
