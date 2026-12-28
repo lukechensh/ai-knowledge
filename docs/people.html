@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代表人物 · AI 验证笔记</title><meta name="description" content="不写履历，只看他们提出了什么方法、为什么可能有效，以及怎么检验。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='%230b5d46' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css"></head>
+<body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="./">AI 验证笔记</a><nav aria-label="主导航"><a href="./">索引</a><a href="./papers/skillhone.html">论文</a><a href="./projects.html">项目</a><a href="./people.html" aria-current="page">人物</a><a href="./milestones.html">里程碑</a><a href="./method.html">验证方法</a></nav></header>
+<main id="main" class="article"><h1>代表人物</h1><p class="lede">不写履历，只看他们提出了什么方法、为什么可能有效，以及怎么检验。</p>
+<h2 id="matt-pocock">Matt Pocock：先追问，再动手</h2><p>开源了 <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>，一组小而可组合的 Agent 技能。</p>
+<p><strong>主张</strong>：最常见的失败是 Agent 没理解你要什么。开工前应先让它追问你。</p>
+<p><strong>原理</strong>：他的 <code>grilling</code> 技能把计划看成一棵决策树，每轮只问前提已经确定的问题，并附上推荐答案。能查到的事实由 Agent 自己去查，只有决定才交给人。这样能在写代码之前，把没说出口的假设问出来。</p>
+<p><strong>证据</strong>：仓库 README 给出的是个人经验和软件工程经典观点，没有看到对照数据。</p>
+<p><strong>最小实验（待运行）</strong>：准备一份故意漏掉几项关键决定的需求，答案预先锁定。一组直接做，一组先问一轮，比较最终符合了几项。</p>
+<h2 id="lauren-tan">Lauren Tan（poteto）：先有信任，再谈并行</h2><p>React 核心团队成员，<a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a> 的作者。</p>
+<p><strong>主张</strong>：产量来自信任，不是来自多开几个 Agent。信任是指没人盯着时，交回来的东西仍然合格。</p>
+<p><strong>原理</strong>：发现 Agent 犯错时，把纠正放到尽可能强的一层。越靠前，越不依赖 Agent 或人记得去看某条规则。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>做法</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>改代码结构，让错误写不出来</td>
+<td>需要改造代码，她认为最值得投入</td>
+</tr>
+<tr>
+<td>2</td>
+<td>静态检查、编译器和 CI</td>
+<td>只能拦住可以写成规则的问题</td>
+</tr>
+<tr>
+<td>3</td>
+<td>规则文件和技能</td>
+<td>Agent 可能没读到</td>
+</tr>
+<tr>
+<td>4</td>
+<td>风格指南和人工审查</td>
+<td>跟不上大量改动</td>
+</tr>
+<tr>
+<td>5</td>
+<td>验证技能，实际运行并留下证据</td>
+<td>能证明功能正确，不能证明性能或代码质量</td>
+</tr>
+</tbody></table></div>
+<p><strong>证据</strong>：据一篇<a href="https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/">演讲解读</a>，她称一个月合并了约 2000 个 PR，同主题帖子的标题写的是 2500。两者都是本人说法，也没有对照。本节的分层内容同样来自这篇解读，我们还没有核对演讲原视频。</p>
+<p><strong>最小实验（待运行）</strong>：同一条编码规则，一组只写在提示词里，一组由检查脚本拦截并要求重改，比较最终违规数。</p>
+</main><footer>更新于 2026-12-28 · 未经实验的内容一律标为「未验证」</footer></body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>验证方法 · AI 验证笔记</title><meta name="description" content="目标是用最少的调用，判断一条主张的方向对不对，而不是重跑整篇论文。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='%230b5d46' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css"></head>
+<body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="./">AI 验证笔记</a><nav aria-label="主导航"><a href="./">索引</a><a href="./papers/skillhone.html">论文</a><a href="./projects.html">项目</a><a href="./people.html">人物</a><a href="./milestones.html">里程碑</a><a href="./method.html" aria-current="page">验证方法</a></nav></header>
+<main id="main" class="article"><h1>验证方法</h1><p class="lede">目标是用最少的调用，判断一条主张的方向对不对，而不是重跑整篇论文。</p>
+<h2>每篇的五步</h2>
+<ol>
+<li><strong>主张</strong>：它声称什么，原始数字和出处是什么。</li>
+<li><strong>原理</strong>：为什么会有效，去掉哪个环节就会失效。</li>
+<li><strong>最小实验</strong>：只选一条核心主张，只改变一个条件。</li>
+<li><strong>结论</strong>：按下表定级，并附原始输出。</li>
+<li><strong>经验</strong>：什么条件下能用，什么条件下不能用。</li>
+</ol>
+<h2>结论分级</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>结论</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已复现</td>
+<td>两个模型独立运行，方向都与主张一致</td>
+</tr>
+<tr>
+<td>部分复现</td>
+<td>只有一个模型一致，或只在部分题目上成立</td>
+</tr>
+<tr>
+<td>未复现</td>
+<td>实验有效，但没有看到主张所说的差异</td>
+</tr>
+<tr>
+<td>未验证</td>
+<td>还没有运行实验，或实验本身无效</td>
+</tr>
+</tbody></table></div>
+<p>小样本只能看方向。「已复现」不表示论文里的具体分数得到了证实。</p>
+<h2>谁来验证</h2>
+<ul>
+<li>Codex 和 Gemini 各自独立运行同一个实验，互相看不到结果。</li>
+<li>Claude 默认不参与，需要时单独授权。</li>
+<li>标准答案在运行前写好，评分由脚本完成，不让模型给自己打分。</li>
+</ul>
+<h2>控制用量</h2>
+<ul>
+<li>每个实验、每个模型最多 20 次调用或 30 万 token，先到哪个就停。</li>
+<li>能用脚本计算的不调用模型，多道题合并成一次调用。</li>
+<li>先跑一次测出真实用量，再决定是否继续。</li>
+</ul>
+</main><footer>更新于 2026-12-28 · 未经实验的内容一律标为「未验证」</footer></body></html>

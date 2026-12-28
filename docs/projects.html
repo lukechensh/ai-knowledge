@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代表项目 · AI 验证笔记</title><meta name="description" content="每年先选一个有公开数据、能缩成小实验的项目。这是首批名单，不是完整榜单。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='%230b5d46' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css"></head>
+<body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="./">AI 验证笔记</a><nav aria-label="主导航"><a href="./">索引</a><a href="./papers/skillhone.html">论文</a><a href="./projects.html" aria-current="page">项目</a><a href="./people.html">人物</a><a href="./milestones.html">里程碑</a><a href="./method.html">验证方法</a></nav></header>
+<main id="main" class="article"><h1>代表项目</h1><p class="lede">每年先选一个有公开数据、能缩成小实验的项目。这是首批名单，不是完整榜单。</p>
+<h2 id="swe-agent">2024 · SWE-agent</h2><p><strong>主张</strong>：语言模型是一类新的软件用户，需要为它专门设计操作界面。</p>
+<p><strong>原理</strong>：普通命令行的输出可能过长，编辑出错时反馈也少。SWE-agent 为模型定制了查看、搜索和编辑代码的命令，让它每一步都得到简短、明确的反馈。模型没有变，变的是它能看到和能操作的东西。</p>
+<p><strong>证据</strong>：论文报告在 SWE-bench 上一次通过率 12.5%，在 HumanEvalFix 上 87.7%。</p>
+<p><strong>最小实验（待运行）</strong>：同一模型修同一批小缺陷，一组用普通命令行，一组用带行号和语法检查的编辑命令，比较成功数和调用次数。</p>
+<p>来源：<a href="https://arxiv.org/abs/2405.15793">论文</a> · <a href="https://github.com/SWE-agent/SWE-agent">代码</a></p>
+<h2 id="gepa">2025 · GEPA</h2><p><strong>主张</strong>：让模型读自己的执行过程，用文字总结失败原因再改提示词，可以超过强化学习。</p>
+<p><strong>原理</strong>：强化学习通常只得到一个分数，不知道错在哪里。文字反思保留了具体原因，所以每次尝试能提供更多信息。GEPA 还会保留多个各有所长的版本，再把经验合并。</p>
+<p><strong>证据</strong>：论文在 6 个任务上比 GRPO 平均高 6%，最多高 20%，采样次数最多少 35 倍。</p>
+<p><strong>最小实验（待运行）</strong>：同样的尝试次数，一组只看到得分，一组能看到失败过程，比较改出的提示词在新题上的得分。</p>
+<p>来源：<a href="https://arxiv.org/abs/2507.19457">论文</a> · <a href="https://github.com/gepa-ai/gepa">代码</a></p>
+<h2 id="skillsbench">2026 · SkillsBench</h2><p><strong>主张</strong>：技能有没有用，要在相同任务上做「有技能」和「无技能」的成对比较。</p>
+<p><strong>原理</strong>：技能把专家的操作步骤直接交给模型，减少它自己摸索。但内容太多会占用上下文，也会让重点变得不清楚，所以多不等于好。</p>
+<p><strong>证据</strong>：87 个任务、18 种模型与工具组合，平均通过率从 33.9% 升到 50.5%。最多三个模块的精简技能，优于更大或求全的技能包。</p>
+<p><strong>最小实验（待运行）</strong>：同一任务分三组：无技能、精简技能、冗长技能，比较通过率和 token 用量。</p>
+<p>来源：<a href="https://arxiv.org/abs/2602.12670">论文</a></p>
+</main><footer>更新于 2026-12-28 · 未经实验的内容一律标为「未验证」</footer></body></html>
