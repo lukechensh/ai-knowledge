@@ -8,6 +8,8 @@
     "lint": "node scripts/lint.mjs",
     "lint:render": "node scripts/lint.mjs --render",
     "lint:test": "node scripts/lint.test.mjs",
+    "source": "node scripts/source.mjs",
+    "source:test": "node scripts/source.test.mjs",
     "hooks": "git config core.hooksPath scripts/hooks"
   },
   "devDependencies": {
