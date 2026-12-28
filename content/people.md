@@ -2,6 +2,7 @@
 title: 代表人物
 desc: 不写履历，只看他们提出了什么方法、为什么可能有效，以及怎么检验。
 layout: fields
+updated: 2026-12-29
 ---
 <h2 id="matt-pocock" data-status="未验证">Matt Pocock：先追问，再动手</h2>
 
