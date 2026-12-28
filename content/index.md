@@ -1,20 +1,13 @@
 ---
-title: AI 编程与 Agent：谁的说法经得起验证
-desc: 每条主张先看别人给了什么证据，再亲手做最小实验。
+title: 谁的说法，经得起验证？
+desc: AI 编程与 Agent 领域的主张，先看别人给了什么证据，再亲手做最小实验。
 layout: home
 ---
-## 论文与方法
-
 ```entries
-papers/skillhone.html | SkillHone | 论文，2026 | 改进 Agent 技能时，保留决策历史比只留最新版本更有效 | bars: 保留历史 64.6, 去掉历史 51.2 / GAIA 得分，论文消融实验 | 未验证
-people.html#matt-pocock | 先追问，再动手 | Matt Pocock | 开工前逐轮追问，能减少 Agent 做错方向 | none: 仅作者经验，没有对照数据 | 未验证
-people.html#lauren-tan | 先有信任，再谈并行 | Lauren Tan（poteto） | 把纠正写进架构和静态检查，比写进提示词可靠 | none: 仅作者经验，没有对照数据 | 未验证
-```
-
-## 代表项目
-
-```entries
-projects.html#skillsbench | SkillsBench | 论文，2026 | 精选技能确实能提高任务通过率 | bars: 有技能 50.5, 无技能 33.9 / 87 个任务的平均通过率（%） | 未验证
-projects.html#gepa | GEPA | 论文，2025 | 让模型用文字反思失败，比强化学习更省样本 | text: 有对照 / 平均高 6% / 对比 GRPO，采样次数最多少 35 倍 | 未验证
-projects.html#swe-agent | SWE-agent | 论文，2024 | 为模型专门设计操作界面，能提高修代码的成功率 | text: 仅单项成绩 / 通过率 12.5% / SWE-bench，摘要没有给出对照数字 | 未验证
+papers/skillhone.html | SkillHone | 论文，2026 | 改进 Agent 技能时，保留决策历史比只留最新版本更有效。 | bars: 保留历史 64.6, 去掉历史 51.2 / GAIA 得分，论文消融实验 | 未验证
+people.html#matt-pocock | 先追问，再动手 | Matt Pocock | 开工前逐轮追问，能减少 Agent 做错方向。 | none: 仅作者经验，没有对照数据 | 未验证
+people.html#lauren-tan | 先有信任，再谈并行 | Lauren Tan（poteto） | 把纠正写进架构和静态检查，比写进提示词可靠。 | none: 仅作者经验，没有对照数据 | 未验证
+projects.html#skillsbench | SkillsBench | 论文，2026 | 精选技能确实能提高任务通过率。 | bars: 有技能 50.5, 无技能 33.9 / 87 个任务的平均通过率（%） | 未验证
+projects.html#gepa | GEPA | 论文，2025 | 让模型用文字反思失败，比强化学习更省样本。 | text: 有对照 / 平均高 6% / 对比 GRPO，采样次数最多少 35 倍 | 未验证
+projects.html#swe-agent | SWE-agent | 论文，2024 | 为模型专门设计操作界面，能提高修代码的成功率。 | text: 仅单项成绩 / 通过率 12.5% / SWE-bench，摘要没有给出对照数字 | 未验证
 ```
