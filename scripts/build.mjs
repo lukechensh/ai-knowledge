@@ -1,6 +1,6 @@
 // content/**/*.md -> docs/**/*.html (GitHub Pages serves docs/)
 import fs from 'node:fs'; import path from 'node:path'; import {marked} from 'marked';
-const src='content', out='docs';
+const src='content', out=process.env.OUT||'docs';
 const nav=[['index','索引'],['papers/skillhone','论文'],['projects','项目'],['people','人物'],['milestones','里程碑'],['method','验证方法']];
 const STATUS={'未验证':'none','未复现':'fail','部分复现':'half','已复现':'full'};
 const status=s=>{if(!(s in STATUS))throw new Error('unknown status: '+s);return `<span class="status ${STATUS[s]}"><i aria-hidden="true"></i>${s}</span>`};

@@ -4,7 +4,11 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "fonts": "sh scripts/fonts.sh"
+    "fonts": "sh scripts/fonts.sh",
+    "lint": "node scripts/lint.mjs",
+    "lint:render": "node scripts/lint.mjs --render",
+    "lint:test": "node scripts/lint.test.mjs",
+    "hooks": "git config core.hooksPath scripts/hooks"
   },
   "devDependencies": {
     "marked": "18.4.4"

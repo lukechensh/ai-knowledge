@@ -1,0 +1,8 @@
+#!/bin/sh
+# Lint exactly what is being committed, not the working tree.
+set -e
+root=$(git rev-parse --show-toplevel); tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+git checkout-index -a --prefix="$tmp/"
+[ -d "$root/node_modules" ] || { echo '先运行 npm ci'; exit 1; }
+ln -s "$root/node_modules" "$tmp/node_modules"; cd "$tmp"; unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+node scripts/lint.mjs

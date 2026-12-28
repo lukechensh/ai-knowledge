@@ -1,0 +1,11 @@
+#!/bin/sh
+# Browser checks on every commit that is about to be published.
+set -e
+root=$(git rev-parse --show-toplevel)
+while read -r _ sha _ _; do
+  case "$sha" in *[!0]*) ;; *) continue;; esac
+  tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+  git archive "$sha" | tar -x -C "$tmp"; ln -s "$root/node_modules" "$tmp/node_modules"
+  (cd "$tmp"; unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE; node scripts/lint.mjs --render) </dev/null
+  rm -rf "$tmp"
+done
