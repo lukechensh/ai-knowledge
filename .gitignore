@@ -6,3 +6,4 @@ explore/
 .fonts/
 __pycache__
 experiments/*/runs/gemini-last.txt
+inbox/
