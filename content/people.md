@@ -1,8 +1,9 @@
 ---
 title: 代表人物
 desc: 不写履历，只看他们提出了什么方法、为什么可能有效，以及怎么检验。
+layout: fields
 ---
-<h2 id="matt-pocock">Matt Pocock：先追问，再动手</h2>
+<h2 id="matt-pocock" data-status="未验证">Matt Pocock：先追问，再动手</h2>
 
 开源了 [mattpocock/skills](https://github.com/mattpocock/skills)，一组小而可组合的 Agent 技能。
 
@@ -14,7 +15,7 @@ desc: 不写履历，只看他们提出了什么方法、为什么可能有效�
 
 **最小实验（待运行）**：准备一份故意漏掉几项关键决定的需求，答案预先锁定。一组直接做，一组先问一轮，比较最终符合了几项。
 
-<h2 id="lauren-tan">Lauren Tan（poteto）：先有信任，再谈并行</h2>
+<h2 id="lauren-tan" data-status="未验证">Lauren Tan（poteto）：先有信任，再谈并行</h2>
 
 React 核心团队成员，[pstack](https://github.com/cursor/plugins/tree/main/pstack) 的作者。
 

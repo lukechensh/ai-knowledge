@@ -4,8 +4,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='%230b5d46' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./style.css"></head>
 <body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="./">AI 验证笔记</a><nav aria-label="主导航"><a href="./">索引</a><a href="./papers/skillhone.html">论文</a><a href="./projects.html">项目</a><a href="./people.html">人物</a><a href="./milestones.html">里程碑</a><a href="./method.html" aria-current="page">验证方法</a></nav></header>
-<main id="main" class="article"><h1>验证方法</h1><p class="lede">目标是用最少的调用，判断一条主张的方向对不对，而不是重跑整篇论文。</p>
-<h2>每篇的五步</h2>
+<main id="main" class="article"><div class="head"><div><h1>验证方法</h1><p class="lede">目标是用最少的调用，判断一条主张的方向对不对，而不是重跑整篇论文。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="本页目录"><a href="#s1">每篇的五步</a><a href="#s2">结论分级</a><a href="#s3">谁来验证</a><a href="#s4">控制用量</a></nav><article><section id="s1"><div class="side"><h2>每篇的五步</h2></div><div class="sec">
 <ol>
 <li><strong>主张</strong>：它声称什么，原始数字和出处是什么。</li>
 <li><strong>原理</strong>：为什么会有效，去掉哪个环节就会失效。</li>
@@ -13,8 +13,8 @@
 <li><strong>结论</strong>：按下表定级，并附原始输出。</li>
 <li><strong>经验</strong>：什么条件下能用，什么条件下不能用。</li>
 </ol>
-<h2>结论分级</h2>
-<div class="table" tabindex="0"><table>
+</div></section><section id="s2"><div class="side"><h2>结论分级</h2></div><div class="sec">
+<div class="table"><table>
 <thead>
 <tr>
 <th>结论</th>
@@ -39,16 +39,20 @@
 </tr>
 </tbody></table></div>
 <p>小样本只能看方向。「已复现」不表示论文里的具体分数得到了证实。</p>
-<h2>谁来验证</h2>
+</div></section><section id="s3"><div class="side"><h2>谁来验证</h2></div><div class="sec">
 <ul>
 <li>Codex 和 Gemini 各自独立运行同一个实验，互相看不到结果。</li>
 <li>Claude 默认不参与，需要时单独授权。</li>
 <li>标准答案在运行前写好，评分由脚本完成，不让模型给自己打分。</li>
 </ul>
-<h2>控制用量</h2>
+</div></section><section id="s4"><div class="side"><h2>控制用量</h2></div><div class="sec">
 <ul>
 <li>每个实验、每个模型最多 20 次调用或 30 万 token，先到哪个就停。</li>
 <li>能用脚本计算的不调用模型，多道题合并成一次调用。</li>
 <li>先跑一次测出真实用量，再决定是否继续。</li>
 </ul>
-</main><footer>更新于 2026-12-28 · 未经实验的内容一律标为「未验证」</footer></body></html>
+</div></section></article></div></main>
+<footer>更新于 2026-12-28。没有做过实验的内容一律标为「未验证」。</footer><script>
+const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.getElementById(a.hash.slice(1)));
+function mark(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=secs.length-1;links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+addEventListener('scroll',mark,{passive:true});mark();</script></body></html>

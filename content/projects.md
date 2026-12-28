@@ -1,8 +1,9 @@
 ---
 title: 代表项目
 desc: 每年先选一个有公开数据、能缩成小实验的项目。这是首批名单，不是完整榜单。
+layout: fields
 ---
-<h2 id="swe-agent">2024 · SWE-agent</h2>
+<h2 id="swe-agent" data-status="未验证">2024 · SWE-agent</h2>
 
 **主张**：语言模型是一类新的软件用户，需要为它专门设计操作界面。
 
@@ -12,9 +13,9 @@ desc: 每年先选一个有公开数据、能缩成小实验的项目。这是�
 
 **最小实验（待运行）**：同一模型修同一批小缺陷，一组用普通命令行，一组用带行号和语法检查的编辑命令，比较成功数和调用次数。
 
-来源：[论文](https://arxiv.org/abs/2405.15793) · [代码](https://github.com/SWE-agent/SWE-agent)
+**来源**：[论文](https://arxiv.org/abs/2405.15793) · [代码](https://github.com/SWE-agent/SWE-agent)
 
-<h2 id="gepa">2025 · GEPA</h2>
+<h2 id="gepa" data-status="未验证">2025 · GEPA</h2>
 
 **主张**：让模型读自己的执行过程，用文字总结失败原因再改提示词，可以超过强化学习。
 
@@ -24,9 +25,9 @@ desc: 每年先选一个有公开数据、能缩成小实验的项目。这是�
 
 **最小实验（待运行）**：同样的尝试次数，一组只看到得分，一组能看到失败过程，比较改出的提示词在新题上的得分。
 
-来源：[论文](https://arxiv.org/abs/2507.19457) · [代码](https://github.com/gepa-ai/gepa)
+**来源**：[论文](https://arxiv.org/abs/2507.19457) · [代码](https://github.com/gepa-ai/gepa)
 
-<h2 id="skillsbench">2026 · SkillsBench</h2>
+<h2 id="skillsbench" data-status="未验证">2026 · SkillsBench</h2>
 
 **主张**：技能有没有用，要在相同任务上做「有技能」和「无技能」的成对比较。
 
@@ -34,6 +35,12 @@ desc: 每年先选一个有公开数据、能缩成小实验的项目。这是�
 
 **证据**：87 个任务、18 种模型与工具组合，平均通过率从 33.9% 升到 50.5%。最多三个模块的精简技能，优于更大或求全的技能包。
 
+```bars
+平均通过率（%）
+有精选技能 | 50.5 | main
+无技能 | 33.9
+```
+
 **最小实验（待运行）**：同一任务分三组：无技能、精简技能、冗长技能，比较通过率和 token 用量。
 
-来源：[论文](https://arxiv.org/abs/2602.12670)
+**来源**：[论文](https://arxiv.org/abs/2602.12670)
