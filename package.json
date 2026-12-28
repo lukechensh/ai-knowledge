@@ -1,1 +1,12 @@
-{"name":"ai-knowledge","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs"},"devDependencies":{"marked":"18.4.4"}}
+{
+  "name": "ai-knowledge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "fonts": "sh scripts/fonts.sh"
+  },
+  "devDependencies": {
+    "marked": "18.4.4"
+  }
+}

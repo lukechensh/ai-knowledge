@@ -13,13 +13,6 @@ function evidence(s){
   if(kind==='none')return `<p class="absent">${v}</p>`;
   throw new Error('unknown evidence: '+s);
 }
-// hand-drawn balance: claims on the left, finished experiments on the right; the tilt follows the real counts
-function balance(done,total){
-  const a=15*(1-done/total)*Math.PI/180,L=[240-155*Math.cos(a),84+155*Math.sin(a)],R=[240+155*Math.cos(a),84-155*Math.sin(a)],f=n=>n.toFixed(1);
-  const pile=(n,cls)=>{let o='',k=0;for(const [row,c] of [[0,3],[1,2],[2,1]])for(let j=0;j<c&&k<n;j++,k++)o+=`<rect class="${cls}" x="${-17+(j-(c-1)/2)*37}" y="${88-row*27}" width="34" height="24" rx="4"/>`;return o};
-  const pan=([x,y],inner,label,cls)=>`<g transform="translate(${f(x)} ${f(y)})"><g class="pan ${cls}"><path class="hl" d="M-60 121Q4 172 72 119Z"/><path d="M0 0L-66 114M0 0L66 114M-74 114H74M-66 114Q0 164 66 114"/>${inner}<text y="184">${label}</text></g></g>`;
-  return `<svg class="balance" viewBox="0 0 480 420" role="img" aria-label="天平：左边 ${total} 条主张，右边 ${done} 个已完成的实验"><ellipse class="hl" cx="250" cy="396" rx="96" ry="13"/><path d="M240 84V384M168 388Q240 372 312 388M${f(L[0])} ${f(L[1])}Q240 74 ${f(R[0])} ${f(R[1])}"/><circle class="hl" cx="246" cy="66" r="17"/><circle cx="240" cy="62" r="17"/><path d="M232 62l6 6 11-12"/>${pan(L,pile(total,'blk'),total+' 条主张','l')}${pan(R,done?pile(done,'blk'):'<rect class="gap" x="-32" y="80" width="64" height="32" rx="6"/>',done+' 个实验','r')}</svg>`;
-}
 // fenced blocks used by the content files
 const blocks={
   // href | title | meta | claim | evidence | status  (cards; evidence with a control group gets a wide card)
@@ -27,7 +20,10 @@ const blocks={
     const gs=['有对照','仅单项成绩','仅作者经验'],n=g=>rs.filter(r=>grade(r[4])===g).length;
     for(const r of rs)if(!gs.includes(grade(r[4])))throw new Error('unknown grade: '+grade(r[4]));
     const tabs=[['全部',rs.length],...gs.map(g=>[g,n(g)])].map(([g,c],i)=>`<button type="button" data-g="${g}" aria-pressed="${i===0}"><span>${g}</span><sup>${c}</sup></button>`).join('');
-    let w=0;return `<div class="tabs" role="group" aria-label="按证据强弱筛选">${tabs}</div><ul class="cards">${rs.map(([h,ti,me,cl,ev,st],i)=>`<li class="${ev.startsWith('bars')?(w++%2?'wide flip':'wide'):'half'}" data-g="${grade(ev)}"><div class="ev">${evidence(ev)}</div><div class="txt"><p class="meta">${me}<span class="no" aria-hidden="true">${String(i+1).padStart(2,'0')}</span></p><h2><a href="${h}">${ti}</a></h2><p class="claim">${cl}</p><p class="foot">${status(st)}<span class="go" aria-hidden="true">看原理和实验设计 →</span></p></div></li>`).join('')}</ul>`},
+    return `<div class="tabs" role="group" aria-label="按证据强弱筛选">${tabs}</div><ul class="cards">${rs.map(([h,ti,me,cl,ev,st],i)=>`<li class="${ev.startsWith('bars')?'wide':'half'} ${ev.startsWith('none')?'dark':''}" data-g="${grade(ev)}"><div class="ev">${evidence(ev)}</div><div class="txt"><p class="meta">${me}<span class="no" aria-hidden="true">${String(i+1).padStart(2,'0')}</span></p><h2><a href="${h}">${ti}</a></h2><p class="claim">${cl}</p><p class="foot">${status(st)}</p></div></li>`).join('')}</ul>`},
+  // hero record sheet, key: value lines (href, meta, title, claim with ==mark==, bars, doubt, status, source)
+  sheet:t=>{const o=Object.fromEntries(t.trim().split('\n').map(l=>{const i=l.indexOf(':');return [l.slice(0,i).trim(),l.slice(i+1).trim()]}));
+    return `<a class="stage" href="${o.href}"><span class="sheet s1"></span><span class="sheet s2"></span><span class="sheet s3"><span class="sm"><span>${o.meta}</span><span>记录 01</span></span><strong class="st">${o.title}</strong><span class="sc">${o.claim.replace(/==(.+?)==/g,'<mark>$1</mark>')}</span><span class="sb">${evidence('bars: '+o.bars+' / x').replace(/<p[\s\S]*$/,'').replace(/<(\/?)div/g,'<$1span')}</span><span class="sd"><b>疑点</b>${o.doubt}</span><span class="sv"><span>我们的结论：${o.status}</span><span>${o.source}</span></span></span></a>`},
   // first line: caption; then label | value | main?
   bars:t=>{const [c,...r]=t.trim().split('\n');return `<figure class="bars"><figcaption>${c}</figcaption>${r.map(l=>{const [a,b,m]=l.split('|').map(x=>x.trim());return bar(a,b,m==='main')}).join('')}</figure>`},
   // title | text
@@ -52,26 +48,34 @@ const pages=files.map(f=>{
   const hasToc=meta.layout==='article';
   const links=nav.map(([p,t])=>`<a href="${root}${p==='index'?'':p+'.html'}"${p===id?' aria-current="page"':''}>${t}</a>`).join('');
   let side='';
-  if(meta.layout==='home'){const st=[...body.matchAll(/class="status (\w+)"/g)].map(x=>x[1]);side=balance(st.filter(x=>x!=='none').length,st.length)}
+  let counts='';
+  if(meta.layout==='home'){const st=[...body.matchAll(/class="status (\w+)"/g)].map(x=>x[1]),ctl=(body.match(/<li class="[^"]*" data-g="有对照"/g)||[]).length;
+    counts=`<ul class="counts"><li><b>${st.length}</b>条主张</li><li><b>${ctl}</b>条有对照数据</li><li><b>${st.filter(x=>x!=='none').length}</b>条已做实验</li></ul>`;
+    const m=body.match(/<a class="stage"[\s\S]*?<\/a>/); if(!m)throw new Error('home needs a sheet block'); side=m[0]; body=body.replace(m[0],'')}
   const html=`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${id==='index'?'AI 验证笔记':meta.title+' · AI 验证笔记'}</title><meta name="description" content="${meta.desc}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23ffe07a'/%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='%231a1a1a' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23ffd95a'/%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='%231a1a1a' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="${root}style.css"></head>
 <body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="${root}">AI 验证笔记</a><nav aria-label="主导航">${links}</nav></header>
-<main id="main" class="${meta.layout}"><div class="head"><div><h1>${meta.title.replace(/^(.*?[：，])(.+)$/,'<span>$1</span><span>$2</span>')}</h1><p class="lede">${meta.desc}</p>${meta.status?`<p class="facts">${status(meta.status)}${meta.source?`<a href="${meta.source}">${meta.sourceLabel}</a>`:''}</p>`:''}</div>${side}</div>
+<main id="main" class="${meta.layout}"><div class="head"><div><h1>${meta.title.replace(meta.layout==='home'?/^(.*?)，(.+)$/:/^(.*?[：，])(.+)$/,'<span>$1</span> <span>$2</span>')}</h1><p class="lede">${meta.desc}</p>${counts}${meta.status?`<p class="facts">${status(meta.status)}${meta.source?`<a href="${meta.source}">${meta.sourceLabel}</a>`:''}</p>`:''}</div>${side}</div>
 ${hasToc?`<div class="cols"><nav class="toc" aria-label="本页目录">${toc.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}</nav><article>${body}</article></div>`:body}</main>
 <footer>更新于 ${meta.updated||'2026-12-28'}。没有做过实验的内容一律标为「未验证」。</footer>${hasToc?`<script>
 const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.getElementById(a.hash.slice(1)));
 function mark(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=secs.length-1;links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
 addEventListener('scroll',mark,{passive:true});mark();</script>`:''}${meta.layout==='home'?`<script>
 const tabs=[...document.querySelectorAll('.tabs button')],cards=[...document.querySelectorAll('.cards>li')];
-tabs.forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));const half=[];cards.forEach(c=>{c.hidden=g!=='全部'&&c.dataset.g!==g;c.classList.remove('solo');if(!c.hidden&&c.classList.contains('half'))half.push(c)});if(half.length%2)half.at(-1).classList.add('solo')}));</script>`:''}</body></html>`;
+tabs.forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));const on=cards.filter(c=>!(c.hidden=g!=='全部'&&c.dataset.g!==g));cards.forEach(c=>c.classList.remove('solo'));document.querySelector('.cards').classList.toggle('even',g!=='全部');if(on.length%2)on.at(-1).classList.add('solo')}));</script>`:''}</body></html>`;
   return {id,html};
 });
 fs.rmSync(out,{recursive:true,force:true});
 for(const {id,html} of pages){const d=path.join(out,id+'.html');fs.mkdirSync(path.dirname(d),{recursive:true});fs.writeFileSync(d,html)}
-fs.copyFileSync('assets/style.css',out+'/style.css'); fs.writeFileSync(out+'/.nojekyll','');
+fs.copyFileSync('assets/style.css',out+'/style.css'); fs.cpSync('assets/fonts',out+'/fonts',{recursive:true});
+// the display font is subset: every character on the site must be in it
+const have=new Set(fs.readFileSync('assets/fonts/chars.txt','utf8')), all=[...new Set(pages.map(p=>p.html.replace(/<script>[\s\S]*?<\/script>/g,'')).join(''))].filter(c=>c>' ');
+if(process.argv.includes('--chars')){fs.writeFileSync('assets/fonts/chars.txt',all.sort().join(''));console.log('chars',all.length)}
+else{const miss=all.filter(c=>!have.has(c));if(miss.length){console.error('font misses: '+miss.join('')+'\nrun: npm run fonts');process.exit(1)}}
+fs.rmSync(out+'/fonts/chars.txt',{force:true}); fs.writeFileSync(out+'/.nojekyll','');
 // fail on broken internal links and anchors
 let bad=0;
 for(const {id,html} of pages){const h=path.join(out,id+'.html');
