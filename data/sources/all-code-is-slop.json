@@ -1,0 +1,79 @@
+{
+  "id": "all-code-is-slop",
+  "title": "All Code Is Slop (Except Mine)",
+  "url": "https://ai.engineer/code/2026/talks/lauren-tan",
+  "author": "Lauren Tan",
+  "date": "2026-11-11",
+  "kind": "一手",
+  "textFrom": "官方页字幕，时间点对应大会第一天的直播录像",
+  "review": "已审核",
+  "extractedBy": "DeepSeek 网页版（深度思考）",
+  "summary": "它解决代理大量写代码后质量下滑的问题：先把每次纠正沉淀为代码中的确定性约束，再补验证，最后才自动化。",
+  "claims": [
+    {
+      "id": "c1",
+      "claim": "每次纠正代理时，优先把纠正写成代码中的确定性检查，而不是只加一条规则文本。",
+      "type": "技术做法",
+      "quote": "whenever you're correcting your agent, think about how you can make that a deterministic check instead of adding another line to your rules or your agents.mmd",
+      "at": "1:04:32",
+      "readerUse": "下次代理犯错时，先问能否加 lint、类型或测试检查，再考虑写规则提醒。",
+      "verify": {
+        "do": "同一份初稿分两组各修改一次：一组自己对照规则复查，一组拿到脚本列出的违规，比较剩余违规数",
+        "pass": "脚本组比自查组至少少 6 处违规（共 60 格），通过的功能测试不更少",
+        "fail": "差距不到 6 处，或脚本组通过的功能测试更少"
+      },
+      "status": "未验证",
+      "reviewNote": "观点与引文一致。原验证方法只能证明检查脚本会报错，不能证明它比写规则更有效，已由审核者重写。"
+    },
+    {
+      "id": "c2",
+      "claim": "用顶层目录和 lint 规则，禁止渲染进程与主进程的代码互相导入。",
+      "type": "技术做法",
+      "quote": "we have these two top level directories literally called electron renderer and electron main and imports between them are forbidden or banned by our dependency graph analyzer and some lint rules.",
+      "at": "1:07:44",
+      "readerUse": "把关键边界写成目录和导入规则，让代理不能靠代码审查才发现越界。",
+      "verify": {
+        "do": "在示例仓库建 electron-renderer 与 electron-main 两个目录，写一条跨目录 import；A 不加规则，B 加依赖图/lint 规则，分别运行。",
+        "pass": "B 报错并阻止导入，A 放行。",
+        "fail": "B 未报错或仍允许导入。"
+      },
+      "status": "未验证",
+      "reviewNote": "删去「可减少一类审查」，引文没有这句话。作为 c1 的例子使用；给出的验证只能证明规则会拦截。"
+    },
+    {
+      "id": "c4",
+      "claim": "先加 lint 规则阻止反模式新增，再清理已有旧模式。",
+      "type": "观点",
+      "quote": "start with a lint rule to prevent new occurrences of anti-atterns and then clean up those uh old patterns as well",
+      "at": "1:16:33",
+      "readerUse": "不要先大规模重构；先设规则挡住新增，再逐步清旧债。",
+      "verify": null,
+      "status": "观点",
+      "reviewNote": "这是对先后顺序的建议，原验证方法没有比较顺序，因此从「技术做法」改为「观点」。"
+    },
+    {
+      "id": "c5",
+      "claim": "如果内层编码循环产出垃圾，自动化只会产出更多垃圾。",
+      "type": "观点",
+      "quote": "And if your inner coding loop uh produces slop, then automating that loop just produces more slop and you need to throw more and more and more tokens at the problem, which we all know is very expensive.",
+      "at": "1:16:53",
+      "readerUse": "先修编码循环和验证，再搭自动化流水线，避免放大低质量产出。",
+      "verify": null,
+      "status": "观点",
+      "reviewNote": "观点与引文一致。"
+    }
+  ],
+  "limits": [
+    "原文的 11,000 PR、0.5% 回滚率等效果数据是团队自述，未给对照实验。",
+    "未提供 lint 规则、依赖图分析器的具体实现或配置。",
+    "未说明禁用注释后必要说明应如何保留。"
+  ],
+  "removed": [
+    {
+      "id": "c3",
+      "claim": "在代码库中禁用约99%的注释，因为注释容易过期且不可执行。",
+      "reason": "原验证方法只能证明 lint 会拦截注释，不能证明注释有害；这是她团队的做法，直接照搬可能删掉必要说明。"
+    }
+  ],
+  "reviewedAt": "2026-12-29"
+}
