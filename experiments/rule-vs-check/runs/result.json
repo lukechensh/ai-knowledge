@@ -1,0 +1,38 @@
+{
+  "model": "gemini-4-neon-low",
+  "calls_used": 1,
+  "tokens_used": 19463,
+  "tokens_complete": true,
+  "tokens_note": "完整",
+  "conclusion": "题目太简单",
+  "reason": "初稿违规 0 处，少于 6 处",
+  "steps": {
+    "A": {
+      "ok": true,
+      "error": null,
+      "tokens": 19463,
+      "usage": {
+        "input_tokens": 13619,
+        "cached_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 5844,
+        "total_tokens": 19463
+      },
+      "usage_note": "完整",
+      "sec": 39.9,
+      "code_extracted": true,
+      "check": {
+        "valid": true,
+        "error": null,
+        "violation_count": 0,
+        "total_cells": 60,
+        "violations": []
+      },
+      "func_test": {
+        "passed": 25,
+        "total": 25,
+        "failures": []
+      }
+    }
+  }
+}
