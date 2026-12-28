@@ -2,6 +2,7 @@
 title: 谁的说法，经得起验证
 desc: AI 编程与 Agent 的每条主张，先看别人给了什么证据，再亲手做最小实验。
 layout: home
+updated: 2026-12-28
 ---
 ```sheet
 href: papers/skillhone.html
@@ -9,13 +10,13 @@ meta: 论文，2026
 title: SkillHone
 claim: 改进 Agent 技能时，==保留决策历史==比只留最新版本更有效。
 bars: 保留历史 64.6, 去掉历史 51.2
-doubt: 开发题只有 20 道，正文没有看到重复实验或误差范围。
-status: 未验证
+doubt: 论文正文没有看到重复实验或误差范围；我们的复现只限试错类任务。
+status: 已复现
 source: GAIA 得分，来自论文
 ```
 
 ```entries
-papers/skillhone.html | SkillHone | 论文，2026 | 改进 Agent 技能时，保留决策历史比只留最新版本更有效。 | bars: 保留历史 64.6, 去掉历史 51.2 / GAIA 得分，论文消融实验 | 未验证
+papers/skillhone.html | SkillHone | 论文，2026 | 改进 Agent 技能时，保留决策历史比只留最新版本更有效。 | bars: 保留历史 64.6, 去掉历史 51.2 / GAIA 得分，论文消融实验 | 已复现
 people.html#matt-pocock | 先追问，再动手 | Matt Pocock | 开工前逐轮追问，能减少 Agent 做错方向。 | none: 没有对照数据 | 未验证
 people.html#lauren-tan | 先有信任，再谈并行 | Lauren Tan（poteto） | 把纠正写进架构和静态检查，比写进提示词可靠。 | none: 没有对照数据 | 未验证
 projects.html#skillsbench | SkillsBench | 论文，2026 | 精选技能确实能提高任务通过率。 | bars: 有技能 50.5, 无技能 33.9 / 87 个任务的平均通过率（%） | 未验证

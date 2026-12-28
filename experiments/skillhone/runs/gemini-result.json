@@ -1,0 +1,51 @@
+{
+ "history": {
+  "dev_curve": [
+   0,
+   0,
+   20,
+   30,
+   30
+  ],
+  "test": 30,
+  "test_fields": {
+   "date": 10,
+   "time": 0,
+   "amount": 0,
+   "member": 0,
+   "contact": 10,
+   "urgency": 0,
+   "quantity": 0,
+   "address": 0,
+   "duration": 0,
+   "invoice": 10
+  },
+  "repeats": 0
+ },
+ "latest": {
+  "dev_curve": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "test": 0,
+  "test_fields": {
+   "date": 0,
+   "time": 0,
+   "amount": 0,
+   "member": 0,
+   "contact": 0,
+   "urgency": 0,
+   "quantity": 0,
+   "address": 0,
+   "duration": 0,
+   "invoice": 0
+  },
+  "repeats": 23
+ },
+ "calls": 19,
+ "tokens": 591848,
+ "diff": 30
+}

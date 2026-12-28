@@ -4,3 +4,5 @@ node_modules/
 .shots/
 explore/
 .fonts/
+__pycache__
+experiments/*/runs/gemini-last.txt

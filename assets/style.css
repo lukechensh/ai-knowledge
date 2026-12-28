@@ -70,3 +70,4 @@ h1{font-size:42px}h2{font-size:28px}.head{padding:36px 0 38px}.lede{font-size:17
 .timeline .year{font-size:92px}.timeline tr{grid-template-columns:50px 1fr;column-gap:44px}.timeline tr::before{left:63px}.timeline tr:not(:last-child)::after{left:68px}.timeline td{font-size:17px}th,td{padding-right:12px}table{font-size:15px}}
 
 @media(max-width:375px){.stage{zoom:.62;margin-left:-58px}}
+li code{white-space:nowrap}
