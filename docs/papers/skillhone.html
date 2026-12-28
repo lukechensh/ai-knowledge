@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SkillHone：技能改进要不要留下决策历史 · AI 验证笔记</title><meta name="description" content="两个模型的小实验方向都与论文一致，但只测了一类靠试错找规则的任务。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23ffd95a'/%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='%231a1a1a' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="../logo.png">
 <link rel="stylesheet" href="../style.css"></head>
-<body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="../">AI 验证笔记</a><nav aria-label="主导航"><a href="../">索引</a><a href="../papers/skillhone.html" aria-current="page">论文</a><a href="../projects.html">项目</a><a href="../people.html">人物</a><a href="../milestones.html">里程碑</a><a href="../method.html">验证方法</a></nav></header>
+<body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="../"><img src="../logo.png" alt="" width="44" height="44">AI 验证笔记</a><nav aria-label="主导航"><a href="../">索引</a><a href="../papers/skillhone.html" aria-current="page">论文</a><a href="../projects.html">项目</a><a href="../people.html">人物</a><a href="../milestones.html">里程碑</a><a href="../method.html">验证方法</a></nav></header>
 <main id="main" class="article"><div class="head"><div><h1><span>SkillHone：</span> <span>技能改进要不要留下决策历史</span></h1><p class="lede">两个模型的小实验方向都与论文一致，但只测了一类靠试错找规则的任务。</p><p class="facts"><span class="status full"><i aria-hidden="true"></i>已复现</span><a href="https://arxiv.org/abs/2606.08671">论文原文，2026-06-07</a></p></div></div>
 <div class="cols"><nav class="toc" aria-label="本页目录"><a href="#s1">主张</a><a href="#s2">原理</a><a href="#s3">论文的证据</a><a href="#s4">核对与疑点</a><a href="#s5">我们的实验</a><a href="#s6">实验的局限</a><a href="#s7">可借鉴的做法</a></nav><article><section id="s1"><div class="side"><h2>主张</h2></div><div class="sec">
 <p>Agent 技能是一组可复用的说明、脚本和参考资料。常见的改进方法只留下最终版本。SkillHone 认为，还应该留下每次修改的原因、证据和结果，后来的 Agent 才不会重复走弯路。</p>

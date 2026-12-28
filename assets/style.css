@@ -16,7 +16,7 @@ p{margin:0 0 1em}a{color:inherit;text-underline-offset:.26em;text-decoration:und
 :focus-visible{outline:2px solid var(--k);outline-offset:4px;border-radius:4px}mark{color:inherit;padding:1px 3px;background:var(--marker)}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--y);padding:8px;z-index:9}
 header,main,footer{width:min(1160px,100% - 80px);margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px}.brand{font-weight:650;font-size:17px;line-height:44px;text-decoration:none;white-space:nowrap}.brand:hover{background:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:17px;line-height:44px;text-decoration:none;white-space:nowrap}.brand:hover{background:none}.brand img{display:block}
 header nav{display:flex;gap:10px;margin-right:-10px}header nav a{padding:10px;font-size:15.5px;line-height:24px;color:var(--t);text-decoration:none;white-space:nowrap}header nav a:hover{color:var(--k);background:none}
 header nav a[aria-current]{color:var(--k);font-weight:600;background:linear-gradient(var(--y),var(--y)) 50% 28px/calc(100% - 16px) 7px no-repeat}
 h1,h2,h3{font-family:var(--dis);line-height:1.25;text-wrap:balance;margin:0}h1{font-size:68px;font-weight:900;line-height:1.16;letter-spacing:-.04em}h1 span{display:inline-block}h2{font-size:34px;font-weight:800;letter-spacing:-.03em}h3{font-size:20px;font-weight:750;letter-spacing:-.01em}

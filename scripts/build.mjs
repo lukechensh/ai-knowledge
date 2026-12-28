@@ -55,9 +55,9 @@ const pages=files.map(f=>{
   const html=`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${id==='index'?'AI 验证笔记':meta.title+' · AI 验证笔记'}</title><meta name="description" content="${meta.desc}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23ffd95a'/%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='%231a1a1a' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="${root}logo.png">
 <link rel="stylesheet" href="${root}style.css"></head>
-<body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="${root}">AI 验证笔记</a><nav aria-label="主导航">${links}</nav></header>
+<body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="${root}"><img src="${root}logo.png" alt="" width="44" height="44">AI 验证笔记</a><nav aria-label="主导航">${links}</nav></header>
 <main id="main" class="${meta.layout}"><div class="head"><div><h1>${meta.title.replace(meta.layout==='home'?/^(.*?)，(.+)$/:/^(.*?[：，])(.+)$/,'<span>$1</span> <span>$2</span>')}</h1><p class="lede">${meta.desc}</p>${counts}${meta.status?`<p class="facts">${status(meta.status)}${meta.source?`<a href="${meta.source}">${meta.sourceLabel}</a>`:''}</p>`:''}</div>${side}</div>
 ${hasToc?`<div class="cols"><nav class="toc" aria-label="本页目录">${toc.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}</nav><article>${body}</article></div>`:body}</main>
 <footer>更新于 ${meta.updated||'2026-12-28'}。没有做过实验的内容一律标为「未验证」。<br>本站用 <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> 统计访问和按钮点击。</footer>${hasToc?`<script>
@@ -71,7 +71,7 @@ tabs.forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g,y=scrollY,ul
 });
 fs.rmSync(out,{recursive:true,force:true});
 for(const {id,html} of pages){const d=path.join(out,id+'.html');fs.mkdirSync(path.dirname(d),{recursive:true});fs.writeFileSync(d,html)}
-fs.copyFileSync('assets/style.css',out+'/style.css'); fs.cpSync('assets/fonts',out+'/fonts',{recursive:true});
+fs.copyFileSync('assets/style.css',out+'/style.css'); fs.copyFileSync('assets/logo.png',out+'/logo.png'); fs.cpSync('assets/fonts',out+'/fonts',{recursive:true});
 // the display font is subset: every character on the site must be in it
 const have=new Set(fs.readFileSync('assets/fonts/chars.txt','utf8')), all=[...new Set(pages.map(p=>p.html.replace(/<script>[\s\S]*?<\/script>/g,'')).join(''))].filter(c=>c>' ');
 if(process.argv.includes('--chars')){fs.writeFileSync('assets/fonts/chars.txt',all.sort().join(''));console.log('chars',all.length)}
