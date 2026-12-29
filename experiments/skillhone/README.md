@@ -1,6 +1,6 @@
 # SkillHone 最小实验
 
-结论与局限见[网站页面](https://lukechensh.github.io/ai-knowledge/papers/skillhone.html)。
+结论与局限见[网站页面](https://ai.hzchendou.com/papers/skillhone.html)。
 
 - `PLAN.md`：预先登记，以及试跑后的变更
 - `LOCK`：标准答案、脚本和登记文件的哈希。答案哈希从试跑前到结束没有变过；脚本哈希随登记的变更更新

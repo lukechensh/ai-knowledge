@@ -76,7 +76,7 @@ fs.copyFileSync('assets/style.css',out+'/style.css'); for(const f of ['logo.png'
 const have=new Set(fs.readFileSync('assets/fonts/chars.txt','utf8')), all=[...new Set(pages.map(p=>p.html.replace(/<script>[\s\S]*?<\/script>/g,'')).join(''))].filter(c=>c>' ');
 if(process.argv.includes('--chars')){fs.writeFileSync('assets/fonts/chars.txt',all.sort().join(''));console.log('chars',all.length)}
 else{const miss=all.filter(c=>!have.has(c));if(miss.length){console.error('font misses: '+miss.join('')+'\nrun: npm run fonts');process.exit(1)}}
-fs.rmSync(out+'/fonts/chars.txt',{force:true}); fs.writeFileSync(out+'/.nojekyll','');
+fs.rmSync(out+'/fonts/chars.txt',{force:true}); fs.writeFileSync(out+'/.nojekyll',''); fs.writeFileSync(out+'/CNAME','ai.hzchendou.com\n');
 // fail on broken internal links and anchors
 let bad=0;
 for(const {id,html} of pages){const h=path.join(out,id+'.html');
