@@ -123,7 +123,7 @@ updated: 2026-12-29
 | 05-23 | [pstack 插件与指南](https://github.com/cursor/plugins/tree/main/pstack) | 开源技能包进入 Cursor 插件库；含 10 篇[指南](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md)、`/poteto-mode` 等技能文档 |
 | 09-21 | [X 帖：how i shipped 2,500 PRs last month to production](https://x.com/poteto/status/2102050467505430555) | 38 分钟演讲视频，讲信任、Dune 与验证；帖标题写 2,500 个 PR，据解读她在视频里说约 2,000 个 |
 | 10-05 | [Trust First, Then Parallel](https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/) | 二手演讲解读，人物页证据引用过；不是一手材料 |
-| 11-11 | [AI Engineer CODE 2026：All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g) | 演讲视频；[官方页与字幕](https://ai.engineer/code/2026/talks/lauren-tan)；自述个人上月约 3,000 个 PR、团队约 11,000 个、revert 约 0.5% |
+| 11-11 | [AI Engineer CODE 2026：All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g) | 演讲视频；[官方页与字幕](https://ai.engineer/code/2026/talks/lauren-tan)、[编辑文字稿与幻灯片](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine)；自述个人上月约 3,000 个 PR、团队约 11,000 个、revert 约 0.5% |
 | 11-14 | [YC Lightcone：The Rise Of AI Coworkers](https://www.youtube.com/watch?v=y1-9yeYLJUo) | 与 Roman Ugarte 谈 Grok Bot 的搭建与部署；[YC 页面](https://www.ycombinator.com/library/n0-the-rise-of-ai-coworkers) |
 | 12-03 | [Latent Space：Deep Dive on Grok Bot 1.0](https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/) | 与 Matt Palmer 的 63 分钟访谈；[视频](https://www.youtube.com/watch?v=wyM8cSv85hk) |
 | 12-08 | [浏览破千万！全网刷屏的「土豆姐」提示词](https://developer.aliyun.com/article/1795739) | 二手汇总，整理她 2026 年 12 月前后的提示词分享 |
