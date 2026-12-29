@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "error": null,
+  "tokens": 22570,
+  "usage": {
+    "input_tokens": 15632,
+    "cache_read_tokens": 0,
+    "output_tokens": 6938,
+    "total_tokens": 22570,
+    "thinking_tokens": 5946
+  },
+  "usage_note": "完整",
+  "sec": 46.7
+}
