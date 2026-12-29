@@ -36,7 +36,7 @@ for(const {sel,at,line,decls} of rules){const w=`${CSS}:${line} ${sel.slice(0,40
 }
 
 // ---------- content ----------
-const LAYOUT=['home','article','fields','timeline'], BLOCK=['sheet','entries','bars','steps','arms'], STATUS=['未验证','未复现','部分复现','已复现'], LABEL=['主张','原理','证据','最小实验（待运行）','最小实验','来源'];
+const LAYOUT=['home','article','fields','timeline'], BLOCK=['sheet','entries','bars','steps','arms','prompt'], STATUS=['未验证','未复现','部分复现','已复现'], LABEL=['主张','原理','证据','最小实验（待运行）','最小实验','来源'];
 for(const f of walk('content','.md')){const raw=read(f), m=raw.match(/^---\n([\s\S]*?)\n---\n/); if(!m){err('front-matter',f,'缺少开头的 front matter');continue}
   const meta=Object.fromEntries(m[1].split('\n').map(l=>{const i=l.indexOf(':');return [l.slice(0,i).trim(),l.slice(i+1).trim()]})), off=m[0].split('\n').length-1, L=raw.slice(m[0].length).split('\n');
   for(const k of ['title','desc','layout'])if(!meta[k])err('front-matter',f,`缺少 ${k}`);
@@ -52,6 +52,7 @@ for(const f of walk('content','.md')){const raw=read(f), m=raw.match(/^---\n([\s
     if(/\p{Script=Han}[,;:?!](?=\s|\p{Script=Han}|$)/u.test(text)&&!block&&!/^\|[\s:|-]+$/.test(l))err('punctuation',w,'中文后面用全角标点');
     if(/\p{Extended_Pictographic}/u.test(text))err('emoji',w,'不用 emoji');
     if(block==='bars'&&l.includes('|')){const n=+l.split('|')[1];if(!(n>=0&&n<=100))err('bars',w,'条形图的数值要在 0 到 100 之间')}
+    if(block==='prompt'&&/^```prompt/.test(L[i-1])&&!/^[^|]+\|[^|]+$/.test(l))err('prompt',w,'提示词第一行写「标题 | 是否测试过和预计用量」');
     if(block)return;
     if(/^#{1,6}\s/.test(l)&&!/^## /.test(l))err('heading',w,'正文只用二级标题 ##');
     if(/!\[/.test(l))err('image',w,'规范里还没有图片样式，先补规范再用');

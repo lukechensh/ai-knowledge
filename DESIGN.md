@@ -45,7 +45,7 @@
 | `layout` | 用途 | 样板页面 |
 |---|---|---|
 | `home` | 首页索引 | `content/index.md` |
-| `article` | 单篇论文或长文，带目录 | `content/papers/skillhone.md` |
+| `article` | 单篇论文、长文或知识页，带目录 | `content/papers/skillhone.md`、`content/guides/rules-to-checks.md` |
 | `fields` | 多条记录，按栏目写 | `content/projects.md` |
 | `timeline` | 按日期排列的事件 | `content/milestones.md` |
 
@@ -56,6 +56,7 @@
 - `entries`：首页卡片，格式见 `content/index.md`（Agent 推断）
 - `bars`：条形图，数值 0 到 100，每张图标明满分或单位（lint：`bars`）（Agent 推断）
 - `steps`：流程，最后一步是结果；`arms`：两组对照，右边是对照组（Agent 推断）
+- `prompt`：可复制的提示词，第一行写「标题 | 是否测试过和预计用量」，右侧是黑色复制按钮；长文自动换行，不横向滚动（lint：`prompt`）（用户要求提供提示词，样式为 Agent 推断）
 - 引用块：黄色结论框，每页最多一个（lint：`callout`）（Agent 推断）
 - 除 Logo 外，图片还没有样式，需要时先在这里补规范（lint：`image`）（Agent 推断）
 

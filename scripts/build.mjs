@@ -30,6 +30,9 @@ const blocks={
   steps:t=>`<ol class="steps">${rows(t).map(([a,b])=>`<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ol>`,
   // title | point ; point
   arms:t=>`<div class="arms">${rows(t).map(([a,b])=>`<div><h3>${a}</h3><ul>${b.split(';').map(x=>`<li>${x.trim()}</li>`).join('')}</ul></div>`).join('')}</div>`,
+  // first line: title | expected cost or test status; the rest is copied verbatim
+  prompt:t=>{const i=t.indexOf('\n'),[a,b]=t.slice(0,i).split('|').map(x=>x.trim()),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return `<figure class="prompt"><figcaption><span><strong>${a}</strong>${b}</span><button type="button" data-goatcounter-click="copy/${a}" data-goatcounter-title="复制：${a}">复制</button></figcaption><pre tabindex="0" aria-label="${a}">${esc(t.slice(i+1).trim())}</pre></figure>`},
 };
 marked.use({renderer:{code({text,lang}){return blocks[lang]?blocks[lang](text):false}}});
 const files=fs.readdirSync(src,{recursive:true}).filter(f=>f.endsWith('.md'));
@@ -66,6 +69,8 @@ let held=-1;function mark(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientR
 links.forEach((a,i)=>a.addEventListener('click',()=>{held=i;mark()}));for(const e of ['wheel','touchmove','keydown','pointerdown'])addEventListener(e,()=>{held=-1},{passive:true});addEventListener('scroll',mark,{passive:true});mark();</script>`:''}${meta.layout==='home'?`<script>
 const tabs=[...document.querySelectorAll('.tabs button')],cards=[...document.querySelectorAll('.cards>li')];
 tabs.forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g,y=scrollY,ul=document.querySelector('.cards');ul.style.paddingBottom='';tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));const on=cards.filter(c=>!(c.hidden=g!=='全部'&&c.dataset.g!==g));cards.forEach(c=>c.classList.remove('solo'));document.querySelector('.cards').classList.toggle('even',g!=='全部');if(on.length%2)on.at(-1).classList.add('solo');const gap=y+innerHeight-document.documentElement.scrollHeight;if(gap>0)ul.style.paddingBottom=gap+'px';scrollTo({top:y,behavior:'instant'})}));</script>`:''}
+${body.includes('class="prompt"')?`<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',async()=>{const pre=b.closest('.prompt').querySelector('pre');let done=true;try{await navigator.clipboard.writeText(pre.textContent)}catch{getSelection().selectAllChildren(pre);done=false}b.textContent=done?'已复制':'已选中，请手动复制';setTimeout(()=>{b.textContent='复制'},2500)}));</script>`:''}
 <script data-goatcounter="https://hzchendou.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>`;
   return {id,html};
 });

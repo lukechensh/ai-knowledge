@@ -321,21 +321,26 @@ def test_five_conclusions_and_boundaries() -> None:
     calls, exited, _ = _run_pilot_with_mock([_ok_resp(c6)], precreate_file=True)
     _assert(exited is not None and len(calls) == 0, f'non-empty runs/ guard failed: {exited}')
 
-    # Ensure real runs/ and LOCK were never created
-    _assert(not (HERE / 'runs').exists(), 'selftest must not create real runs/')
-    _assert(not (HERE / 'LOCK').exists(), 'selftest must not create real LOCK')
     print(
         '[PASS] all 5 conclusions & boundaries '
         '(5 vs 6 draft, diff 2 vs 3, half vs >half, fewer tests, reverse, B invalid, unknown usage, <25k stop, non-empty runs/)'
     )
 
 
+def _real_results() -> dict[str, bytes]:
+    """Content of the real runs/ and LOCK, which selftest must not touch."""
+    paths = [HERE / 'LOCK', *(HERE / 'runs').glob('*')]
+    return {str(p): p.read_bytes() for p in paths if p.is_file()}
+
+
 def main() -> None:
+    before = _real_results()
     test_round1_parity()
     test_legacy_audit()
     test_token_counting()
     test_prompt_symmetry()
     test_five_conclusions_and_boundaries()
+    _assert(_real_results() == before, 'selftest changed real runs/ or LOCK')
     print('ALL SELFTESTS PASSED')
 
 

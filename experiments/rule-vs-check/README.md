@@ -31,4 +31,4 @@
 
 ## 复查
 
-`python3 selftest.py` 检查判分脚本；`python3 check.py runs/A_code.py` 和 `python3 func_test.py runs/A_code.py` 重算本轮结果。都不调用模型。
+需要 Python 3.10 以上。`python3 selftest.py` 检查判分脚本；`python3 check.py runs/A_code.py` 和 `python3 func_test.py runs/A_code.py` 重算本轮结果。都不调用模型。

@@ -28,7 +28,7 @@
 
 ## 复查
 
-以下命令都不调用模型：
+以下命令都不调用模型，需要 Python 3.10 以上：
 
 - `python3 selftest.py`：检查判定逻辑。
 - `python3 legacy_audit.py`：统计旧代码的违规。

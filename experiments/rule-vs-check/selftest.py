@@ -438,16 +438,20 @@ def test_run_pilot_scenarios() -> None:
         f'non-empty runs/ must refuse to start: exited={exited}, calls={len(calls)}',
     )
 
-    # Verify real runs/ and LOCK were not touched
-    _assert(not (HERE / 'runs').exists(), 'selftest must not create real runs/')
-    _assert(not (HERE / 'LOCK').exists(), 'selftest must not create real LOCK')
     print(
         '[PASS] run.py pilot scenarios '
         '(3-call support, A too simple, B invalid stops C, unknown usage, <20k stop, non-empty runs/ guard)'
     )
 
 
+def _real_results() -> dict[str, bytes]:
+    """Content of the real runs/ and LOCK, which selftest must not touch."""
+    paths = [HERE / 'LOCK', *(HERE / 'runs').glob('*')]
+    return {str(p): p.read_bytes() for p in paths if p.is_file()}
+
+
 def main() -> None:
+    before = _real_results()
     test_good_sample()
     test_bad_samples()
     test_module_level_attribution()
@@ -457,6 +461,7 @@ def main() -> None:
     test_buggy_implementation_fails_func_tests()
     test_prompt_b_c_symmetry()
     test_run_pilot_scenarios()
+    _assert(_real_results() == before, 'selftest changed real runs/ or LOCK')
     print('ALL SELFTESTS PASSED')
 
 

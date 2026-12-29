@@ -8,7 +8,7 @@ const P='papers/skillhone.md', M='milestones.md', CASES=[
   ['important',add('.lede{margin:0!important}')],['sticky',add('.lede{position:sticky}')],['breakpoint',add('@media(max-width:700px){.lede{margin:0}}')],['css-unused',add('.zzz{margin:0}')],
   ['lede-length',md(P,/^desc: .*$/m,'desc: '+'字'.repeat(61))],['front-matter',md(P,/^layout: .*$/m,'layout: wide')],['status',md(P,/\/experiments\/skillhone/,'/x')],
   ['heading',md(P,/^## 原理$/m,'### 原理')],['raw-html',md(P,/$/,'\n<div>x</div>\n')],['punctuation',md(P,/$/,'\n中文,标点\n')],['emoji',md(P,/$/,'\n完成 🎉\n')],
-  ['image',md(P,/$/,'\n![图](a.png)\n')],['block',md(P,/$/,'\n```js\n1\n```\n')],['bars',md(P,/\| 70 \| main/,'| 170 | main')],['callout',md(P,/$/,'\n> 又一个\n')],
+  ['image',md(P,/$/,'\n![图](a.png)\n')],['prompt',md(P,/$/,'\n```prompt\n没有写用量\n正文\n```\n')],['block',md(P,/$/,'\n```js\n1\n```\n')],['bars',md(P,/\| 70 \| main/,'| 170 | main')],['callout',md(P,/$/,'\n> 又一个\n')],
   ['timeline-row',md(M,/\| 03-12 \|/,'| 3月12日 |')],['field-label',md('projects.md',/\*\*主张\*\*/,'**观点**')],['inline-style',['scripts/build.mjs','<p class="lede">','<p class="lede" style="color:red">']],
   ['unknown-class',['scripts/build.mjs','<p class="lede">','<p class="lede big">']],['build-stale',['docs/index.html','</main>',' </main>']],
 ];
