@@ -59,17 +59,21 @@ def main():
         groups[kind].append(f'{path}:{line} {sha[:8]}')
 
     if len(commits) >= 2:
-        verdict = '规则写下后仍反复违反，建议写成检查'
+        verdict = ('规则写下后仍反复违反，建议写成检查',
+                   'broken repeatedly after the rule was written: write a check')
     elif commits:
-        verdict = '规则写下后只违反过一次，继续观察'
+        verdict = ('规则写下后只违反过一次，继续观察',
+                   'broken in one commit after the rule was written: keep watching')
     else:
-        verdict = '没有查到规则写下后的违规，暂时不必写检查'
+        verdict = ('没有查到规则写下后的违规，暂时不必写检查',
+                   'no violation found after the rule was written: no check needed for now')
     print(json.dumps({
         'rule_commit': rule[:8],
         'rule_date': git('show', '-s', '--format=%cs', rule).stdout.strip(),
         **{k: len(v) for k, v in groups.items()},
         'commits_after_rule': len(commits),
-        'verdict': verdict,
+        'verdict': verdict[0],
+        'verdict_en': verdict[1],
         'details': groups,
     }, ensure_ascii=False, indent=2))
 

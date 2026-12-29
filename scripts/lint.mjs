@@ -36,15 +36,17 @@ for(const {sel,at,line,decls} of rules){const w=`${CSS}:${line} ${sel.slice(0,40
 }
 
 // ---------- content ----------
-const LAYOUT=['home','article','fields','timeline'], BLOCK=['sheet','entries','bars','steps','arms','prompt'], STATUS=['未验证','未复现','部分复现','已复现'], LABEL=['主张','原理','证据','最小实验（待运行）','最小实验','来源'];
+const LAYOUT=['home','article','fields','timeline'], BLOCK=['sheet','entries','bars','steps','arms','prompt'], STATUS=['未验证','未复现','部分复现','已复现'], LABEL=['主张','原理','证据','最小实验（待运行）','最小实验','来源'], EN_LABEL=['Claim','How it works','Evidence','Smallest test (not run yet)','Smallest test','Sources'], EN_STATUS=['Not tested','Not reproduced','Partly reproduced','Reproduced'];
+const isEn=f=>f.startsWith(path.join('content','en')+path.sep);
 for(const f of walk('content','.md')){const raw=read(f), m=raw.match(/^---\n([\s\S]*?)\n---\n/); if(!m){err('front-matter',f,'缺少开头的 front matter');continue}
   const meta=Object.fromEntries(m[1].split('\n').map(l=>{const i=l.indexOf(':');return [l.slice(0,i).trim(),l.slice(i+1).trim()]})), off=m[0].split('\n').length-1, L=raw.slice(m[0].length).split('\n');
   for(const k of ['title','desc','layout'])if(!meta[k])err('front-matter',f,`缺少 ${k}`);
   if(meta.layout&&!LAYOUT.includes(meta.layout))err('front-matter',f,`layout 只能是 ${LAYOUT.join('、')}`);
-  if([...(meta.desc||'')].length>60)err('lede-length',f,`desc 有 ${[...meta.desc].length} 字，最多 60 字`);
+  const most=isEn(f)?140:60, okStatus=isEn(f)?EN_STATUS:STATUS, okLabel=isEn(f)?EN_LABEL:LABEL;
+  if([...(meta.desc||'')].length>most)err('lede-length',f,`desc 有 ${[...meta.desc].length} 个字符，最多 ${most} 个`);
   if(meta.updated&&!/^\d{4}-\d\d-\d\d$/.test(meta.updated))err('front-matter',f,'updated 要写成 YYYY-MM-DD');
-  if(meta.status&&!STATUS.includes(meta.status))err('status',f,`status 只能是 ${STATUS.join('、')}`);
-  if(meta.status&&meta.status!=='未验证'&&!/\/experiments\/[\w-]+/.test(raw))err('status',f,'标为已做实验的页面必须链接到 experiments/ 里的原始记录');
+  if(meta.status&&!okStatus.includes(meta.status))err('status',f,`status 只能是 ${okStatus.join('、')}`);
+  if(meta.status&&meta.status!==okStatus[0]&&!/\/experiments\/[\w-]+/.test(raw))err('status',f,'标为已做实验的页面必须链接到 experiments/ 里的原始记录');
   let block=null,quotes=0,inq=false;
   L.forEach((l,i)=>{const w=`${f}:${off+i+1}`, fence=l.match(/^```(.*)$/);
     if(fence){if(block===null){block=fence[1].trim();if(!BLOCK.includes(block))err('block',w,`代码块类型「${block}」没有样式，可用：${BLOCK.join('、')}`)}else block=null;return}
@@ -58,11 +60,28 @@ for(const f of walk('content','.md')){const raw=read(f), m=raw.match(/^---\n([\s
     if(/!\[/.test(l))err('image',w,'规范里还没有图片样式，先补规范再用');
     if(/<\/?[a-z]/i.test(text)&&!/^<h2 id="[\w-]+"( data-status="[^"]+")?>[^<]+<\/h2>$/.test(l))err('raw-html',w,'不直接写 HTML（带 id 的 h2 除外）');
     const q=/^>/.test(l);if(q&&!inq)quotes++;inq=q;
-    if(meta.layout==='timeline'&&/^\|/.test(l)&&!/^\|\s*(日期|-)/.test(l)){const c=l.split('|').slice(1,-1).map(x=>x.trim());
+    if(meta.layout==='timeline'&&/^\|/.test(l)&&!/^\|\s*(日期|Date|-)/.test(l)){const c=l.split('|').slice(1,-1).map(x=>x.trim());
       if(c.length!==3)err('timeline-row',w,'时间线每行三列：日期、事件、说明'); if(!/^\d\d-\d\d$/.test(c[0]))err('timeline-row',w,`日期「${c[0]}」要写成 MM-DD，跨天的写开始日期，范围放到说明里`)}
-    if(meta.layout==='fields'){const k=l.match(/^\*\*([^*]+)\*\*：/);if(k&&!LABEL.includes(k[1]))err('field-label',w,`「${k[1]}」不是规范里的栏目名`)}
+    if(meta.layout==='fields'){const k=l.match(/^\*\*([^*]+)\*\*[：:]/);if(k&&!okLabel.includes(k[1]))err('field-label',w,`「${k[1]}」不是规范里的栏目名`)}
   });
   if(quotes>1)err('callout',f,`黄色结论框有 ${quotes} 个，每页最多一个`);
+}
+
+// ---------- translations ----------
+// every page exists in both languages with the same sections, links, statuses and numbers
+const MONTH='January February March April May June July August September October November December'.split(' ');
+const shape=(f,en)=>{const raw=read(f), m=raw.match(/^---\n([\s\S]*?)\n---\n/), head=m?m[1]:'', get=k=>(head.match(new RegExp(`^${k}: *(.*)$`,'m'))||[])[1]||'', all=en?EN_STATUS:STATUS;
+  let body=raw.slice(m?m[0].length:0); const urls=[...body.matchAll(/\]\(([^)]+)\)/g)].map(x=>x[1]).sort(), ids=[...body.matchAll(/^<h2 id="([^"]+)"(?: data-status="([^"]+)")?/gm)].map(x=>x[1]+' '+all.indexOf(x[2]));
+  body=(get('title')+'\n'+get('desc')+'\n'+get('sourceLabel')+'\n'+body).replace(/\]\([^)]+\)/g,']').replace(/https?:[^\s"<]+/g,'').replace(/(\d),(?=\d{3})/g,'$1');
+  if(en)body=body.replace(new RegExp(`\\b(${MONTH.join('|')})\\b`,'g'),(x,_,i,all)=>x==='May'&&!/^ \d/.test(all.slice(i+3))?x:String(MONTH.indexOf(x)+1)).replace(/([\d.]+) million/g,(_,n)=>String(Math.round(n*1e6)));
+  else body=body.replace(/([\d.]+) ?万/g,(_,n)=>String(Math.round(n*1e4)));
+  return {'layout':get('layout'),'updated':get('updated'),'source':get('source'),'状态':all.indexOf(get('status')),'二级标题数量':(body.match(/^(## |<h2)/gm)||[]).length,'标题 id 和状态':ids.join(),'链接':urls.join('\n'),'组件':[...body.matchAll(/^```(\w+)/gm)].map(x=>x[1]).join(),'表格行数':(body.match(/^\|/gm)||[]).length,'数字':[...body.matchAll(/\d+(?:\.\d+)?/g)].map(x=>String(+x[0])).sort().join(' ')}};
+const lost=(a,b)=>{const r=b.split(/[\n ]/);return a.split(/[\n ]/).filter(x=>{const i=r.indexOf(x);if(i<0)return true;r.splice(i,1);return false}).join(' ')};
+for(const f of walk('content','.md')){const en=isEn(f), pair=en?path.join('content',path.relative(path.join('content','en'),f)):path.join('content','en',path.relative('content',f));
+  if(!fs.existsSync(pair)){err('translation',f,`缺少对应的${en?'中文':'英文'}页面 ${pair}`);continue} if(en)continue;
+  const a=shape(f,false), b=shape(pair,true);
+  for(const k in a)if(a[k]!==b[k])err('translation',pair,`${k}与中文版不一致：中文多出「${lost(String(a[k]),String(b[k]))}」，英文多出「${lost(String(b[k]),String(a[k]))}」`);
+  for(const l of read(pair).split('\n').filter(l=>/\p{Script=Han}/u.test(l.replace(/`[^`]*`/g,''))))err('translation',pair,`还有中文没翻译：${l.slice(0,40)}`);
 }
 
 // ---------- generated html ----------

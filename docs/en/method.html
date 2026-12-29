@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How we test · AI Verification Notes</title><meta name="description" content="Use the fewest calls that show whether a claim points the right way, instead of rerunning the whole paper.">
+<link rel="alternate" hreflang="zh-CN" href="https://ai.hzchendou.com/method.html"><link rel="alternate" hreflang="en" href="https://ai.hzchendou.com/en/method.html"><link rel="alternate" hreflang="x-default" href="https://ai.hzchendou.com/method.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="./"><img src="../logo.png" alt="" width="44" height="44">AI Verification Notes</a><nav aria-label="Main"><a href="./">Index</a><a href="./papers/skillhone.html">Paper</a><a href="./projects.html">Projects</a><a href="./people.html">People</a><a href="./milestones.html">Milestones</a><a href="./method.html" aria-current="page">Method</a></nav><a class="lang" href="../method.html" lang="zh-CN" hreflang="zh-CN" aria-label="阅读中文版">中文</a></header>
+<main id="main" class="article"><div class="head"><div><h1>How we test</h1><p class="lede">Use the fewest calls that show whether a claim points the right way, instead of rerunning the whole paper.</p></div></div>
+<div class="cols"><nav class="toc" aria-label="On this page"><a href="#s1">Five steps for every claim</a><a href="#s2">Verdicts</a><a href="#s3">Who runs the tests</a><a href="#s4">Keeping usage low</a></nav><article><section id="s1"><div class="side"><h2>Five steps for every claim</h2></div><div class="sec">
+<ol>
+<li><strong>Claim</strong>: what it says, with the original numbers and their source.</li>
+<li><strong>How it works</strong>: why it should help, and which part it cannot do without.</li>
+<li><strong>Smallest test</strong>: pick one core claim and change only one condition.</li>
+<li><strong>Verdict</strong>: grade it with the table below and attach the raw output.</li>
+<li><strong>Lesson</strong>: when it applies, and when it does not.</li>
+</ol>
+</div></section><section id="s2"><div class="side"><h2>Verdicts</h2></div><div class="sec">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Reproduced</td>
+<td>Two models, run independently, both point the same way as the claim</td>
+</tr>
+<tr>
+<td>Partly reproduced</td>
+<td>Only one model agrees, or it holds only for some of the tasks</td>
+</tr>
+<tr>
+<td>Not reproduced</td>
+<td>The test was valid but did not show the claimed difference</td>
+</tr>
+<tr>
+<td>Not tested</td>
+<td>No test has been run, or the test itself was invalid</td>
+</tr>
+</tbody></table></div>
+<p>A small sample only shows direction. “Reproduced” does not mean the exact scores in the paper were confirmed.</p>
+</div></section><section id="s3"><div class="side"><h2>Who runs the tests</h2></div><div class="sec">
+<ul>
+<li>Codex and Gemini each run the same test on their own and cannot see each other&#39;s results.</li>
+<li>Claude does not take part by default and needs separate approval.</li>
+<li>Reference answers are written before the run. A script does the scoring, so no model grades itself.</li>
+</ul>
+</div></section><section id="s4"><div class="side"><h2>Keeping usage low</h2></div><div class="sec">
+<ul>
+<li>By default each model gets at most 20 calls or 300,000 tokens per test, whichever comes first. If a trial run shows that is not enough, we give the reason and get separate approval.</li>
+<li>Anything a script can compute does not go to a model, and several questions are merged into one call.</li>
+<li>We run once to measure real usage, then decide whether to continue.</li>
+</ul>
+</div></section></article></div></main>
+<footer>Updated 2026-12-28. Anything we have not tested is marked “Not tested”.<br>This site uses <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to count visits and button clicks.</footer><script>
+const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.getElementById(a.hash.slice(1)));
+let held=-1;function mark(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=secs.length-1;if(held>=0)k=held;links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+links.forEach((a,i)=>a.addEventListener('click',()=>{held=i;mark()}));for(const e of ['wheel','touchmove','keydown','pointerdown'])addEventListener(e,()=>{held=-1},{passive:true});addEventListener('scroll',mark,{passive:true});mark();</script>
+
+<script>document.querySelector('.lang').addEventListener('click',e=>{e.currentTarget.hash=location.hash})</script>
+<script data-goatcounter="https://hzchendou.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correcting an agent: write a rule, or write a check · AI Verification Notes</title><meta name="description" content="If a script can judge it, a check is the safer choice. Whether it works better, our two rounds could not show.">
+<link rel="alternate" hreflang="zh-CN" href="https://ai.hzchendou.com/guides/rules-to-checks.html"><link rel="alternate" hreflang="en" href="https://ai.hzchendou.com/en/guides/rules-to-checks.html"><link rel="alternate" hreflang="x-default" href="https://ai.hzchendou.com/guides/rules-to-checks.html">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="stylesheet" href="../../style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="../"><img src="../../logo.png" alt="" width="44" height="44">AI Verification Notes</a><nav aria-label="Main"><a href="../">Index</a><a href="../papers/skillhone.html">Paper</a><a href="../projects.html">Projects</a><a href="../people.html">People</a><a href="../milestones.html">Milestones</a><a href="../method.html">Method</a></nav><a class="lang" href="../../guides/rules-to-checks.html" lang="zh-CN" hreflang="zh-CN" aria-label="阅读中文版">中文</a></header>
+<main id="main" class="article"><div class="head"><div><h1><span>Correcting an agent:</span> <span>write a rule, or write a check</span></h1><p class="lede">If a script can judge it, a check is the safer choice. Whether it works better, our two rounds could not show.</p><p class="facts"><span class="status none"><i aria-hidden="true"></i>Not tested</span><a href="https://ai.engineer/code/2026/talks/lauren-tan">Talk by Lauren Tan, 2026-11-11</a></p></div></div>
+<div class="cols"><nav class="toc" aria-label="On this page"><a href="#s1">In short</a><a href="#s2">The problem</a><a href="#s3">How it works</a><a href="#s4">What belongs in a check</a><a href="#s5">What she said</a><a href="#s6">Our test</a><a href="#s7">Test it yourself</a><a href="#s8">When it does not apply</a></nav><article><section id="s1"><div class="side"><h2>In short</h2></div><div class="sec">
+<blockquote>
+<p>When the same mistake happens a second time and a script can tell right from wrong, write a check. Put everything else in the rules document first.</p>
+</blockquote>
+<p>This is our summary of the talk, and it is <strong>not yet backed by an experiment</strong>. Our two small rounds could not show a difference between rules and checks. With the prompts below you can look into it in your own repository.</p>
+</div></section><section id="s2"><div class="side"><h2>The problem</h2></div><div class="sec">
+<p>You corrected the agent and wrote the requirement into <code>AGENTS.md</code>. A few days later it makes the same mistake. You have two options:</p>
+<ul>
+<li><strong>Add one more rule</strong>: It takes a minute, but someone has to check every time whether the agent followed it.</li>
+<li><strong>Write a check</strong>: It takes time to write and maintain, but it runs on every commit and blocks violations.</li>
+</ul>
+<p>This page helps you decide when the second one is worth it.</p>
+</div></section><section id="s3"><div class="side"><h2>How it works</h2></div><div class="sec">
+<p>Lauren Tan gives two reasons:</p>
+<ul>
+<li><strong>Code is one of the largest inputs an agent gets.</strong> A workaround in the repository looks like a convention, and the next agent is likely to copy it.</li>
+<li><strong>A check can be repeated.</strong> A rules document works only if the model reads and follows it. A check does not go through the model, so the same code always gives the same result.</li>
+</ul>
+<p>She suggests this order:</p>
+<ol class="steps"><li><strong>Block new ones</strong><span>Write the check first so no new violations get in</span></li><li><strong>Clean up</strong><span>Then fix the old code so it is not copied</span></li><li><strong>Verify</strong><span>Run it and confirm that it works</span></li><li><strong>Then automate</strong><span>Scale up only when the first three are reliable</span></li></ol><p><strong>Her example</strong>: An Electron app has an interface part and a main process. Agents often imported main-process code into the interface and made it stutter. Her team put the two parts in two top-level directories and used checks to forbid imports between them.</p>
+<p>The simplest version is a single command. If it prints anything, fail the commit. Replace the directory names with yours:</p>
+<p><code>grep -rnE &quot;from [&#39;\&quot;].*electron-main&quot; src/electron-renderer</code></p>
+<p>It only finds imports with <code>from</code> on the same line. A real project should use an existing linter or dependency analyzer.</p>
+</div></section><section id="s4"><div class="side"><h2>What belongs in a check</h2></div><div class="sec">
+<div class="arms"><div><h3>Write a check</h3><ul><li>Right and wrong are clear, such as a forbidden import</li><li>It has happened more than once</li><li>Mistakes are costly, such as leaking a key</li><li>The error message can say how to fix it</li></ul></div><div><h3>Keep it in the rules document</h3><ul><li>It needs judgment, such as whether a name fits</li><li>It has happened only once</li><li>There are many exceptions, so the check would often be wrong</li><li>The convention is still changing</li></ul></div></div><p>Both columns are our summary, not her words. Checks have a cost too: when false alarms pile up, people start to work around them.</p>
+</div></section><section id="s5"><div class="side"><h2>What she said</h2></div><div class="sec">
+<p>These are our paraphrases of the captions on the official page. Times refer to the live recording of the conference. Search for a time on the <a href="https://ai.engineer/code/2026/talks/lauren-tan">official page</a> to find it.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Point</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1:04:37</td>
+<td>When correcting an agent, prefer a deterministic check to one more rule</td>
+<td>Practice, not tested</td>
+</tr>
+<tr>
+<td>1:07:57</td>
+<td>Two top-level directories and lint rules forbid imports between interface and main process</td>
+<td>Example from her team</td>
+</tr>
+<tr>
+<td>1:16:45</td>
+<td>Block new violations with lint first, then clean up old code</td>
+<td>Opinion</td>
+</tr>
+<tr>
+<td>1:17:01</td>
+<td>If everyday coding produces slop, automating it only produces more slop</td>
+<td>Opinion</td>
+</tr>
+</tbody></table></div>
+<p>The talk gives no controlled data. The merge counts and revert rate she mentions are self-reported by the team and do not show that this practice caused them.</p>
+</div></section><section id="s6"><div class="side"><h2>Our test</h2></div><div class="sec">
+<p><strong>Question</strong>: Starting from the same draft, does fixing the violations listed by a script give cleaner code than asking the agent to review the draft against the rules itself?</p>
+<p>We asked Gemini to write 5 small functions while following 12 rules, and a script did the scoring. Round 1 gave only the rules. Round 2 added old code that broke the rules everywhere. If the first draft had fewer than 6 violations we stopped, because there would be too few mistakes to compare.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Round 1</th>
+<th>Round 2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Violations in the draft</td>
+<td>0 / 60 cells</td>
+<td>0 / 60 cells</td>
+</tr>
+<tr>
+<td>Functional tests</td>
+<td>25 / 25</td>
+<td>25 / 25</td>
+</tr>
+<tr>
+<td>Usage</td>
+<td>19463 tokens</td>
+<td>22570 tokens</td>
+</tr>
+</tbody></table></div>
+<p>Neither draft broke a rule, so <strong>the two groups were never run, and we cannot say which approach works better</strong>.</p>
+<p>In round 2 the old code broke every rule at least 3 times, and the model still followed the rules. This suggests that written rules may be enough when the task is small and the rules are in plain view. But it was one model and one run per case, so it does not carry over to a large, long-lived repository.</p>
+<p>Raw records (in Chinese): <a href="https://github.com/lukechensh/ai-knowledge/tree/main/experiments/rule-vs-check">round 1</a>, <a href="https://github.com/lukechensh/ai-knowledge/tree/main/experiments/rule-vs-check-2">round 2</a>.</p>
+</div></section><section id="s7"><div class="side"><h2>Test it yourself</h2></div><div class="sec">
+<p><strong>First, check what she said.</strong> Any free web AI will do. Open the <a href="https://ai.engineer/code/2026/talks/lauren-tan">official page</a>, copy the captions from 1:04:27 to 1:04:51 and from 1:16:35 to 1:17:10, and paste them at the end of the prompt. A link alone is not enough, because the AI may answer without opening it.</p>
+<figure class="prompt"><figcaption><span><strong>Check the quotes</strong>Chinese version tested on DeepSeek web, 2026-12-29; English version not tested; free</span><button type="button" data-goatcounter-click="copy/Check the quotes" data-goatcounter-title="Copy: Check the quotes">Copy</button></figcaption><pre tabindex="0" aria-label="Check the quotes">Answer only from the captions I paste at the end. Do not use other sources and do not guess.
+
+Judge each of these three statements:
+1. When correcting an agent, she suggests preferring a deterministic check to adding one more rule.
+2. She suggests blocking new bad patterns with a lint rule first, then cleaning up old ones.
+3. She proved with a controlled experiment that checks work better than rules.
+
+Answer each on one line in this format: number, supported or not supported, exact English quote.
+If the captions contain no matching sentence, write "not found". Do not fill it in.
+
+Captions:</pre></figure><p>Expected result: the first two are supported and the third is not. The third is false on purpose. If the AI says it is supported, do not trust this check.</p>
+<p><strong>Second, look at your own repository.</strong> This is the most useful step. If the same mistake shows up in two or more commits after the rule was written, the rule alone was not enough. Codex, Gemini, Claude and DeepSeek all use the same prompt: open the agent in the repository directory and paste it. Replace the rule in the first line with your own.</p>
+<figure class="prompt"><figcaption><span><strong>Find violations added after the rule</strong>Not tested with any agent; the counting script is tested; usage not measured</span><button type="button" data-goatcounter-click="copy/Find violations added after the rule" data-goatcounter-title="Copy: Find violations added after the rule">Copy</button></figcaption><pre tabindex="0" aria-label="Find violations added after the rule">Rule to check: &lt;paste one rule from AGENTS.md or CLAUDE.md that a script can judge&gt;
+
+Task: find out whether code that breaks this rule was added to the repository after the rule was written.
+Only read the repository. Do not change or commit any file. Put temporary files in the system temp directory.
+
+Steps:
+1. Find the file that contains the rule and note a short piece of its text that identifies it.
+2. Write a check script that prints one "path:line" per violation. Prefer grep or a linter the repository already has.
+3. Prove with one compliant and one violating piece of code that the script can tell them apart. If it cannot, stop and tell me why.
+4. Download the counting script, read it first and confirm that it only reads git history:
+   https://raw.githubusercontent.com/lukechensh/ai-knowledge/main/experiments/rule-history/count.py
+5. Run in the repository root:
+   &lt;check command&gt; | python3 &lt;path to counting script&gt; --rule-file &lt;rule file&gt; --rule-text "&lt;piece of the rule&gt;"
+
+Take the result only from verdict_en in the script's output. Do not change the conclusion.
+Then tell me: the date the rule was written, violations before and after it, how many commits were involved, verdict_en, and what your check may have missed.
+If the task needs many files or repeated retries, stop and ask me first.</pre></figure><div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Violations in 2 or more commits after the rule</td>
+<td>The written rule did not stop them</td>
+<td>Add the script from step 2 to your commit checks</td>
+</tr>
+<tr>
+<td>Violations in only 1 commit</td>
+<td>It may be chance</td>
+<td>Keep watching</td>
+</tr>
+<tr>
+<td>None after the rule</td>
+<td>No violation was found</td>
+<td>No check needed for now</td>
+</tr>
+</tbody></table></div>
+<p>The limit of 2 is ours, not a research result. The count covers only code still in the repository, so violations already fixed are missed, and old code that was moved or reformatted counts as new.</p>
+<p><strong>Third, recheck our experiment.</strong> This calls no model. It only reruns the scoring scripts and needs Python 3.10 or later. Run it in a terminal or hand it to an agent.</p>
+<figure class="prompt"><figcaption><span><strong>Recheck the scoring of both rounds</strong>Commands tested; no model is called</span><button type="button" data-goatcounter-click="copy/Recheck the scoring of both rounds" data-goatcounter-title="Copy: Recheck the scoring of both rounds">Copy</button></figcaption><pre tabindex="0" aria-label="Recheck the scoring of both rounds">git clone --depth 1 https://github.com/lukechensh/ai-knowledge.git
+cd ai-knowledge/experiments/rule-vs-check-2
+python3 selftest.py
+python3 check.py runs/A_code.py
+python3 func_test.py runs/A_code.py
+cd ../rule-vs-check
+python3 selftest.py
+python3 check.py runs/A_code.py
+python3 func_test.py runs/A_code.py</pre></figure><p>Expected result: <code>violation_count</code> is 0 and <code>passed</code> is 25 in both rounds.</p>
+</div></section><section id="s8"><div class="side"><h2>When it does not apply</h2></div><div class="sec">
+<ul>
+<li><strong>One-off scripts and prototypes</strong>: Writing the check may take longer than fixing the mistake.</li>
+<li><strong>Architecture and design choices</strong>: A script can check form, not whether a design makes sense.</li>
+<li><strong>Whether a feature works</strong>: Passing the check does not mean the feature is correct. You still have to run it.</li>
+<li><strong>Nobody handles false alarms</strong>: The check will be switched off or worked around, so it is better not to write it yet.</li>
+</ul>
+</div></section></article></div></main>
+<footer>Updated 2026-12-29. Anything we have not tested is marked “Not tested”.<br>This site uses <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to count visits and button clicks.</footer><script>
+const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.getElementById(a.hash.slice(1)));
+let held=-1;function mark(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=secs.length-1;if(held>=0)k=held;links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+links.forEach((a,i)=>a.addEventListener('click',()=>{held=i;mark()}));for(const e of ['wheel','touchmove','keydown','pointerdown'])addEventListener(e,()=>{held=-1},{passive:true});addEventListener('scroll',mark,{passive:true});mark();</script>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',async()=>{const pre=b.closest('.prompt').querySelector('pre');let done=true;try{await navigator.clipboard.writeText(pre.textContent)}catch{getSelection().selectAllChildren(pre);done=false}b.textContent=done?'Copied':'Selected, copy it manually';setTimeout(()=>{b.textContent='Copy'},2500)}));</script>
+<script>document.querySelector('.lang').addEventListener('click',e=>{e.currentTarget.hash=location.hash})</script>
+<script data-goatcounter="https://hzchendou.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

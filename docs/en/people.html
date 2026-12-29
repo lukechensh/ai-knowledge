@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>People · AI Verification Notes</title><meta name="description" content="No biographies. Only the method each person proposes, why it might work, and how to test it.">
+<link rel="alternate" hreflang="zh-CN" href="https://ai.hzchendou.com/people.html"><link rel="alternate" hreflang="en" href="https://ai.hzchendou.com/en/people.html"><link rel="alternate" hreflang="x-default" href="https://ai.hzchendou.com/people.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="./"><img src="../logo.png" alt="" width="44" height="44">AI Verification Notes</a><nav aria-label="Main"><a href="./">Index</a><a href="./papers/skillhone.html">Paper</a><a href="./projects.html">Projects</a><a href="./people.html" aria-current="page">People</a><a href="./milestones.html">Milestones</a><a href="./method.html">Method</a></nav><a class="lang" href="../people.html" lang="zh-CN" hreflang="zh-CN" aria-label="阅读中文版">中文</a></header>
+<main id="main" class="fields"><div class="head"><div><h1>People</h1><p class="lede">No biographies. Only the method each person proposes, why it might work, and how to test it.</p></div></div>
+<section id="matt-pocock"><div class="side"><h2><span class="year">Matt Pocock</span> <span class="nm">Ask first, then build</span></h2><span class="status none"><i aria-hidden="true"></i>Not tested</span></div><div class="sec"><p>Published <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>, a set of small agent skills that can be combined.</p>
+<div class="field"><p class="k">Claim</p><p>The most common failure is an agent that misunderstood what you want. Have it question you before it starts.</p></div>
+<div class="field"><p class="k">How it works</p><p>His <code>grilling</code> skill treats a plan as a decision tree. Each round asks only questions whose prerequisites are settled, and suggests an answer to each. The agent looks up facts by itself and leaves only decisions to you. Unspoken assumptions come out before any code is written.</p></div>
+<div class="field"><p class="k">Evidence</p><p>The repository README offers personal experience and well-known software engineering ideas. We found no controlled data.</p></div>
+<div class="field"><p class="k">Smallest test<small>not run yet</small></p><p>Write a request that leaves out several key decisions on purpose, and lock the answers in advance. One group builds right away, the other asks one round of questions first. Compare how many decisions the results match.</p></div>
+</div></section><section id="lauren-tan"><div class="side"><h2><span class="year">Lauren Tan (poteto)</span> <span class="nm">Trust first, then parallel</span></h2><span class="status none"><i aria-hidden="true"></i>Not tested</span></div><div class="sec"><p>Worked on React Compiler in the React team, and was at SpaceXSI when she gave her November 2026 talk. Author of <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>.</p>
+<div class="field"><p class="k">Claim</p><p>Output comes from trust, not from running more agents. Trust means the work is still acceptable when nobody was watching.</p></div>
+<div class="field"><p class="k">How it works</p><p>When an agent makes a mistake, put the correction in the strongest layer you can. The higher the layer, the less it depends on an agent or a person remembering to read a rule.</p></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What to do</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Change the code structure so the mistake cannot be written</td>
+<td>Needs refactoring; she considers it the best investment</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Static checks, compilers and CI</td>
+<td>Only stop problems that can be written as rules</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Rule files and skills</td>
+<td>The agent may not have read them</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Style guides and human review</td>
+<td>Cannot keep up with a large volume of changes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Verification skills that run the product and keep evidence</td>
+<td>Show that a feature works, not that it is fast or well written</td>
+</tr>
+</tbody></table></div>
+<div class="field"><p class="k">Evidence</p><p>The primary source is her <a href="https://x.com/poteto/status/2102050467505430555">X post of 2026-09-21</a> and the 38-minute talk in it. The post title says 2500 PRs merged last month, while a <a href="https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/">write-up of the talk</a> says she mentions about 2000 in the video. In her <a href="https://ai.engineer/code/2026/talks/lauren-tan">2026-11-11 AI Engineer CODE talk</a> (<a href="https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine">edited transcript</a>) she gives about 3000 for herself last month, about 11000 for the team, and a revert rate of about 0.5%. All of these are self-reported by her or her team, with no control and no independent data. The table follows the five levels in her September talk; the November talk uses four (the code itself → static checks → verification → rule documents). Her public material is listed by date in the <a href="people/lauren-tan.html">timeline</a>.</p></div>
+<div class="field"><p class="k">Smallest test</p><p>We ran two rounds. Neither first draft broke a rule, so there was nothing to compare. The method, results and prompts to copy are in <a href="guides/rules-to-checks.html">Write a rule, or write a check</a>.</p></div>
+</div></section></main>
+<footer>Updated 2026-12-29. Anything we have not tested is marked “Not tested”.<br>This site uses <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to count visits and button clicks.</footer>
+
+<script>document.querySelector('.lang').addEventListener('click',e=>{e.currentTarget.hash=location.hash})</script>
+<script data-goatcounter="https://hzchendou.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

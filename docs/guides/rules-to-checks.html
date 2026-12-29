@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>纠正 Agent：写规则，还是写检查 · AI 验证笔记</title><meta name="description" content="能让脚本判断的规则，写成检查更稳妥；是否更有效，我们试了两轮，还没测出差别。">
+<link rel="alternate" hreflang="zh-CN" href="https://ai.hzchendou.com/guides/rules-to-checks.html"><link rel="alternate" hreflang="en" href="https://ai.hzchendou.com/en/guides/rules-to-checks.html"><link rel="alternate" hreflang="x-default" href="https://ai.hzchendou.com/guides/rules-to-checks.html">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="stylesheet" href="../style.css"></head>
-<body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="../"><img src="../logo.png" alt="" width="44" height="44">AI 验证笔记</a><nav aria-label="主导航"><a href="../">索引</a><a href="../papers/skillhone.html">论文</a><a href="../projects.html">项目</a><a href="../people.html">人物</a><a href="../milestones.html">里程碑</a><a href="../method.html">验证方法</a></nav></header>
+<body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="../"><img src="../logo.png" alt="" width="44" height="44">AI 验证笔记</a><nav aria-label="主导航"><a href="../">索引</a><a href="../papers/skillhone.html">论文</a><a href="../projects.html">项目</a><a href="../people.html">人物</a><a href="../milestones.html">里程碑</a><a href="../method.html">验证方法</a></nav><a class="lang" href="../en/guides/rules-to-checks.html" lang="en" hreflang="en" aria-label="Read this page in English">EN</a></header>
 <main id="main" class="article"><div class="head"><div><h1><span>纠正 Agent：</span> <span>写规则，还是写检查</span></h1><p class="lede">能让脚本判断的规则，写成检查更稳妥；是否更有效，我们试了两轮，还没测出差别。</p><p class="facts"><span class="status none"><i aria-hidden="true"></i>未验证</span><a href="https://ai.engineer/code/2026/talks/lauren-tan">Lauren Tan 演讲，2026-11-11</a></p></div></div>
 <div class="cols"><nav class="toc" aria-label="本页目录"><a href="#s1">结论</a><a href="#s2">解决什么问题</a><a href="#s3">原理</a><a href="#s4">哪些适合写成检查</a><a href="#s5">她说了什么</a><a href="#s6">我们的验证</a><a href="#s7">自己验证</a><a href="#s8">什么时候不适用</a></nav><article><section id="s1"><div class="side"><h2>结论</h2></div><div class="sec">
 <blockquote>
@@ -94,7 +95,7 @@
 <p>原始记录：<a href="https://github.com/lukechensh/ai-knowledge/tree/main/experiments/rule-vs-check">第 1 轮</a>、<a href="https://github.com/lukechensh/ai-knowledge/tree/main/experiments/rule-vs-check-2">第 2 轮</a>。</p>
 </div></section><section id="s7"><div class="side"><h2>自己验证</h2></div><div class="sec">
 <p><strong>第一步，核对原话。</strong> 用任意免费网页版 AI。打开<a href="https://ai.engineer/code/2026/talks/lauren-tan">官方页</a>，复制 1:04:27 到 1:04:51 和 1:16:35 到 1:17:10 两段字幕，贴在提示词末尾。只给链接不行，AI 可能没有打开就回答。</p>
-<figure class="prompt"><figcaption><span><strong>核对原话</strong>DeepSeek 网页版已测试，2026-12-29；免费</span><button type="button" data-goatcounter-click="copy/核对原话" data-goatcounter-title="复制：核对原话">复制</button></figcaption><pre tabindex="0" aria-label="核对原话">请只根据我贴在最后的字幕回答，不要使用其他资料，也不要猜测。
+<figure class="prompt"><figcaption><span><strong>核对原话</strong>DeepSeek 网页版已测试，2026-12-29；免费</span><button type="button" data-goatcounter-click="copy/核对原话" data-goatcounter-title="复制: 核对原话">复制</button></figcaption><pre tabindex="0" aria-label="核对原话">请只根据我贴在最后的字幕回答，不要使用其他资料，也不要猜测。
 
 逐条判断下面三种说法：
 1. 纠正 Agent 时，她建议优先写成确定的检查，而不是再加一行规则。
@@ -106,7 +107,7 @@
 
 字幕：</pre></figure><p>预期结果：前两条「支持」，第三条「不支持」。第三条是故意放的错误说法，如果 AI 也说支持，这次核对就不可信。</p>
 <p><strong>第二步，查自己的仓库。</strong> 这一步最有用：如果规则写下以后，同样的错误又出现在两次以上提交里，说明只写规则不够。Codex、Gemini、Claude、DeepSeek 都用同一段提示词，在仓库目录里打开后粘贴即可。把第一行的规则换成你自己的。</p>
-<figure class="prompt"><figcaption><span><strong>查规则写下后还有没有违规</strong>各 Agent 均未测试，统计脚本已测试；用量没有实测</span><button type="button" data-goatcounter-click="copy/查规则写下后还有没有违规" data-goatcounter-title="复制：查规则写下后还有没有违规">复制</button></figcaption><pre tabindex="0" aria-label="查规则写下后还有没有违规">要检查的规则：&lt;粘贴 AGENTS.md 或 CLAUDE.md 里的一条规则，必须能由脚本判断对错&gt;
+<figure class="prompt"><figcaption><span><strong>查规则写下后还有没有违规</strong>各 Agent 均未测试，统计脚本已测试；用量没有实测</span><button type="button" data-goatcounter-click="copy/查规则写下后还有没有违规" data-goatcounter-title="复制: 查规则写下后还有没有违规">复制</button></figcaption><pre tabindex="0" aria-label="查规则写下后还有没有违规">要检查的规则：&lt;粘贴 AGENTS.md 或 CLAUDE.md 里的一条规则，必须能由脚本判断对错&gt;
 
 任务：查清这条规则写下以后，仓库里是否又新增了违反它的代码。
 只读仓库，不修改、不提交任何文件；临时文件放在系统临时目录。
@@ -148,7 +149,7 @@
 </tbody></table></div>
 <p>「2 次」是我们定的界线，不是研究结论。统计只看现在还留在仓库里的代码，已经改掉的查不到；移动或重新排版的旧代码会被算成新增。</p>
 <p><strong>第三步，复核我们的实验。</strong> 不调用模型，只重新运行判分脚本，需要 Python 3.10 以上。可以直接在终端运行，也可以交给 Agent。</p>
-<figure class="prompt"><figcaption><span><strong>复核两轮判分</strong>命令已测试，不调用模型</span><button type="button" data-goatcounter-click="copy/复核两轮判分" data-goatcounter-title="复制：复核两轮判分">复制</button></figcaption><pre tabindex="0" aria-label="复核两轮判分">git clone --depth 1 https://github.com/lukechensh/ai-knowledge.git
+<figure class="prompt"><figcaption><span><strong>复核两轮判分</strong>命令已测试，不调用模型</span><button type="button" data-goatcounter-click="copy/复核两轮判分" data-goatcounter-title="复制: 复核两轮判分">复制</button></figcaption><pre tabindex="0" aria-label="复核两轮判分">git clone --depth 1 https://github.com/lukechensh/ai-knowledge.git
 cd ai-knowledge/experiments/rule-vs-check-2
 python3 selftest.py
 python3 check.py runs/A_code.py
@@ -171,4 +172,5 @@ let held=-1;function mark(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientR
 links.forEach((a,i)=>a.addEventListener('click',()=>{held=i;mark()}));for(const e of ['wheel','touchmove','keydown','pointerdown'])addEventListener(e,()=>{held=-1},{passive:true});addEventListener('scroll',mark,{passive:true});mark();</script>
 <script>
 document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',async()=>{const pre=b.closest('.prompt').querySelector('pre');let done=true;try{await navigator.clipboard.writeText(pre.textContent)}catch{getSelection().selectAllChildren(pre);done=false}b.textContent=done?'已复制':'已选中，请手动复制';setTimeout(()=>{b.textContent='复制'},2500)}));</script>
+<script>document.querySelector('.lang').addEventListener('click',e=>{e.currentTarget.hash=location.hash})</script>
 <script data-goatcounter="https://hzchendou.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SkillHone：技能改进要不要留下决策历史 · AI 验证笔记</title><meta name="description" content="两个模型的小实验方向都与论文一致，但只测了一类靠试错找规则的任务。">
+<link rel="alternate" hreflang="zh-CN" href="https://ai.hzchendou.com/papers/skillhone.html"><link rel="alternate" hreflang="en" href="https://ai.hzchendou.com/en/papers/skillhone.html"><link rel="alternate" hreflang="x-default" href="https://ai.hzchendou.com/papers/skillhone.html">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="stylesheet" href="../style.css"></head>
-<body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="../"><img src="../logo.png" alt="" width="44" height="44">AI 验证笔记</a><nav aria-label="主导航"><a href="../">索引</a><a href="../papers/skillhone.html" aria-current="page">论文</a><a href="../projects.html">项目</a><a href="../people.html">人物</a><a href="../milestones.html">里程碑</a><a href="../method.html">验证方法</a></nav></header>
+<body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="../"><img src="../logo.png" alt="" width="44" height="44">AI 验证笔记</a><nav aria-label="主导航"><a href="../">索引</a><a href="../papers/skillhone.html" aria-current="page">论文</a><a href="../projects.html">项目</a><a href="../people.html">人物</a><a href="../milestones.html">里程碑</a><a href="../method.html">验证方法</a></nav><a class="lang" href="../en/papers/skillhone.html" lang="en" hreflang="en" aria-label="Read this page in English">EN</a></header>
 <main id="main" class="article"><div class="head"><div><h1><span>SkillHone：</span> <span>技能改进要不要留下决策历史</span></h1><p class="lede">两个模型的小实验方向都与论文一致，但只测了一类靠试错找规则的任务。</p><p class="facts"><span class="status full"><i aria-hidden="true"></i>已复现</span><a href="https://arxiv.org/abs/2606.08671">论文原文，2026-06-07</a></p></div></div>
 <div class="cols"><nav class="toc" aria-label="本页目录"><a href="#s1">主张</a><a href="#s2">原理</a><a href="#s3">论文的证据</a><a href="#s4">核对与疑点</a><a href="#s5">我们的实验</a><a href="#s6">实验的局限</a><a href="#s7">可借鉴的做法</a></nav><article><section id="s1"><div class="side"><h2>主张</h2></div><div class="sec">
 <p>Agent 技能是一组可复用的说明、脚本和参考资料。常见的改进方法只留下最终版本。SkillHone 认为，还应该留下每次修改的原因、证据和结果，后来的 Agent 才不会重复走弯路。</p>
@@ -112,4 +113,5 @@ const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.
 let held=-1;function mark(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=secs.length-1;if(held>=0)k=held;links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
 links.forEach((a,i)=>a.addEventListener('click',()=>{held=i;mark()}));for(const e of ['wheel','touchmove','keydown','pointerdown'])addEventListener(e,()=>{held=-1},{passive:true});addEventListener('scroll',mark,{passive:true});mark();</script>
 
+<script>document.querySelector('.lang').addEventListener('click',e=>{e.currentTarget.hash=location.hash})</script>
 <script data-goatcounter="https://hzchendou.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

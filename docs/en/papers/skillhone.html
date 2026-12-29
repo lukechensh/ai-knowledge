@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillHone: Should skill edits keep a decision history? · AI Verification Notes</title><meta name="description" content="Small tests on two models point the same way as the paper, but cover only one kind of task: finding rules by trial and error.">
+<link rel="alternate" hreflang="zh-CN" href="https://ai.hzchendou.com/papers/skillhone.html"><link rel="alternate" hreflang="en" href="https://ai.hzchendou.com/en/papers/skillhone.html"><link rel="alternate" hreflang="x-default" href="https://ai.hzchendou.com/papers/skillhone.html">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="stylesheet" href="../../style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="../"><img src="../../logo.png" alt="" width="44" height="44">AI Verification Notes</a><nav aria-label="Main"><a href="../">Index</a><a href="../papers/skillhone.html" aria-current="page">Paper</a><a href="../projects.html">Projects</a><a href="../people.html">People</a><a href="../milestones.html">Milestones</a><a href="../method.html">Method</a></nav><a class="lang" href="../../papers/skillhone.html" lang="zh-CN" hreflang="zh-CN" aria-label="阅读中文版">中文</a></header>
+<main id="main" class="article"><div class="head"><div><h1><span>SkillHone:</span> <span>Should skill edits keep a decision history?</span></h1><p class="lede">Small tests on two models point the same way as the paper, but cover only one kind of task: finding rules by trial and error.</p><p class="facts"><span class="status full"><i aria-hidden="true"></i>Reproduced</span><a href="https://arxiv.org/abs/2606.08671">Original paper, 2026-06-07</a></p></div></div>
+<div class="cols"><nav class="toc" aria-label="On this page"><a href="#s1">Claim</a><a href="#s2">How it works</a><a href="#s3">Evidence in the paper</a><a href="#s4">What we checked, and our doubts</a><a href="#s5">Our test</a><a href="#s6">Limits of our test</a><a href="#s7">What you can borrow</a></nav><article><section id="s1"><div class="side"><h2>Claim</h2></div><div class="sec">
+<p>An agent skill is a reusable set of instructions, scripts and reference files. Common ways of improving one keep only the final version. SkillHone argues that the reason, evidence and result of every change should be kept too, so that later agents do not repeat the same detours.</p>
+</div></section><section id="s2"><div class="side"><h2>How it works</h2></div><div class="sec">
+<p>Every change is stored as a decision record with four parts:</p>
+<ol class="steps"><li><strong>Diagnosis</strong><span>Which problem this change should solve</span></li><li><strong>Change</strong><span>What was edited in the skill</span></li><li><strong>Evidence</strong><span>Evaluation results with sensitive details removed</span></li><li><strong>Outcome</strong><span>Accept, reject, revise or defer</span></li></ol><p>Two mechanisms matter most:</p>
+<ul>
+<li><strong>Decision history</strong>: A diff only says what changed. A decision record also says why, what was tried and why it was dropped. When the score falls, you can undo just the part that caused it and keep the useful edits.</li>
+<li><strong>Role separation</strong>: The side that edits the skill never sees the reference answers, only a cleaned failure report. This keeps the skill from turning into memorized answers.</li>
+</ul>
+</div></section><section id="s3"><div class="side"><h2>Evidence in the paper</h2></div><div class="sec">
+<p>During development, Claude Opus 4.6 edited the skill, and Qwen3.6-35B-A3B ran and evaluated it. The skill was improved on 20 WebShaper questions that do not overlap with the final test sets.</p>
+<figure class="bars"><figcaption>GAIA score (out of 100)</figcaption><div class="bar main"><span class="bl">Full SkillHone</span><span class="track" aria-hidden="true"><i style="width:64.6%"></i></span><span class="bv">64.6</span></div><div class="bar"><span class="bl">No role split</span><span class="track" aria-hidden="true"><i style="width:58.2%"></i></span><span class="bv">58.2</span></div><div class="bar"><span class="bl">No history</span><span class="track" aria-hidden="true"><i style="width:51.2%"></i></span><span class="bv">51.2</span></div><div class="bar"><span class="bl">Hermes-SE</span><span class="track" aria-hidden="true"><i style="width:50.4%"></i></span><span class="bv">50.4</span></div></figure><figure class="bars"><figcaption>WebWalkerQA-EN score (out of 100)</figcaption><div class="bar main"><span class="bl">Full SkillHone</span><span class="track" aria-hidden="true"><i style="width:66.4%"></i></span><span class="bv">66.4</span></div><div class="bar"><span class="bl">No role split</span><span class="track" aria-hidden="true"><i style="width:61.1%"></i></span><span class="bv">61.1</span></div><div class="bar"><span class="bl">No history</span><span class="track" aria-hidden="true"><i style="width:55.5%"></i></span><span class="bv">55.5</span></div><div class="bar"><span class="bl">Hermes-SE</span><span class="track" aria-hidden="true"><i style="width:53%"></i></span><span class="bv">53.0</span></div></figure><p>Hermes-SE is the baseline chosen by the paper. Removing decision history costs 13.4 and 10.9 points; removing role separation costs 6.4 and 5.3 points. By the paper&#39;s own data, decision history matters more.</p>
+</div></section><section id="s4"><div class="side"><h2>What we checked, and our doubts</h2></div><div class="sec">
+<p><strong>What adds up</strong>: The abstract claims a 15.8-point lead over deep research agents, and the table shows 64.6 against 48.8. The abstract claims an average gain of 18.8 points over 7 internal scenarios. Recomputing from the 7 numbers in the table gives the same result.</p>
+<p><strong>What to be careful about</strong>:</p>
+<ul>
+<li>There are only 20 development questions, so one question equals 5 percentage points. Small ups and downs during development may be noise.</li>
+<li>We did not find repeat runs or an error range in the text.</li>
+<li>The 7 scenarios come from the authors&#39; internal workflows. We saw no download link for the data in the paper, so we cannot redo them for now. One of them, list filtering, did not improve.</li>
+<li>One development run used about 39.9 million input tokens, against 1.48 million for the baseline Hermes-SE. The paper calculates better value in dollars, but the input volume is far larger.</li>
+</ul>
+</div></section><section id="s5"><div class="side"><h2>Our test</h2></div><div class="sec">
+<blockquote>
+<p>Verdict: reproduced, but only for tasks where the rules have to be found by repeated trial and error. We reproduced the direction, not the scores in the paper.</p>
+</blockquote>
+<p><strong>Question</strong>: With everything else equal, does a group that sees the decision history improve the skill more than a group that sees only the latest version?</p>
+<div class="arms"><div><h3>With history</h3><ul><li>Sees the latest version</li><li>Sees this round's failure report</li><li>Sees the diagnosis, change and result of every earlier round</li></ul></div><div><h3>Without history</h3><ul><li>Sees the latest version</li><li>Sees this round's failure report</li><li>Does not see earlier records</li></ul></div></div><ul>
+<li><strong>Task</strong>: Extract 10 fields from each of 10 made-up order messages. Every field has one unstated format convention that can only be guessed from the failure report.</li>
+<li><strong>Process</strong>: Both groups start from the same skill scoring 0, edit it for 4 rounds, then handle 10 unseen messages. The maximum is 100.</li>
+<li><strong>Decision rule</strong>: Reference answers and criteria were written before the run, and a script did the scoring. Only a lead of more than 10 points counts as agreeing with the claim.</li>
+</ul>
+<figure class="bars"><figcaption>Score on unseen questions (out of 100)</figcaption><div class="bar main"><span class="bl">Codex, history</span><span class="track" aria-hidden="true"><i style="width:70%"></i></span><span class="bv">70</span></div><div class="bar"><span class="bl">Codex, none</span><span class="track" aria-hidden="true"><i style="width:0%"></i></span><span class="bv">0</span></div><div class="bar main"><span class="bl">Gemini, history</span><span class="track" aria-hidden="true"><i style="width:30%"></i></span><span class="bv">30</span></div><div class="bar"><span class="bl">Gemini, none</span><span class="track" aria-hidden="true"><i style="width:0%"></i></span><span class="bv">0</span></div></figure><div class="table"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Start</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>Repeats</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Codex, history</td>
+<td>0</td>
+<td>0</td>
+<td>20</td>
+<td>50</td>
+<td>70</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Codex, none</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Gemini, history</td>
+<td>0</td>
+<td>0</td>
+<td>20</td>
+<td>30</td>
+<td>30</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Gemini, none</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>23</td>
+</tr>
+</tbody></table></div>
+<p>Scores are listed per round. “Repeats” counts mistakes made again.</p>
+<p><strong>Where the gap comes from</strong>: The group without history does not know which formats were already tried, so it cycles through the same few wrong ones. Take the dates written by Codex, where the correct form is <code>20261117</code>:</p>
+<ul>
+<li><strong>Without history</strong>: It wrote <code>2026年11月17日</code>, <code>2026-11-17</code>, <code>2026/11/17</code>, and finally went back to <code>2026-11-17</code>.</li>
+<li><strong>With history</strong>: It ruled out the formats already tried and found the right one in round 3.</li>
+</ul>
+<p>History only prevents repeated mistakes. It does not guarantee a correct guess. Gemini with history never repeated a mistake, and still ended with 7 fields in the wrong format.</p>
+</div></section><section id="s6"><div class="side"><h2>Limits of our test</h2></div><div class="sec">
+<ul>
+<li><strong>The task favors history</strong>: It is solved by elimination, so remembering what was tried naturally helps. On tasks where the answer can be reasoned out directly, the gap could be much smaller.</li>
+<li><strong>Each group ran only once</strong>: 70 against 0 and 30 against 0 show direction only. They are not a typical size of improvement.</li>
+<li><strong>It is very small</strong>: One kind of task, 10 fields, 4 rounds of edits.</li>
+<li><strong>Role separation was not tested</strong>: Neither group could see the reference answers, so this mechanism from the paper remains untested.</li>
+</ul>
+<p>Usage: about 390,000 tokens for Codex and about 820,000 for Gemini (including cache, partly estimated). Most of it is the fixed overhead of the command-line tools.</p>
+<p><a href="https://github.com/lukechensh/ai-knowledge/tree/main/experiments/skillhone">Test scripts, pre-registration and all raw output</a> (in Chinese)</p>
+</div></section><section id="s7"><div class="side"><h2>What you can borrow</h2></div><div class="sec">
+<ul>
+<li><strong>Each time you edit a skill, write down the problem, the change and the result, including rejected ideas.</strong> Our test supports this, especially for work that needs repeated trial and error.</li>
+<li><strong>When the score drops, find the edit that caused it instead of rolling back the whole version.</strong> From the paper; we did not test it.</li>
+<li><strong>Keep reference answers away from the agent that edits the skill.</strong> From the paper; we did not test it.</li>
+</ul>
+</div></section></article></div></main>
+<footer>Updated 2026-12-28. Anything we have not tested is marked “Not tested”.<br>This site uses <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to count visits and button clicks.</footer><script>
+const links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.getElementById(a.hash.slice(1)));
+let held=-1;function mark(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=secs.length-1;if(held>=0)k=held;links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+links.forEach((a,i)=>a.addEventListener('click',()=>{held=i;mark()}));for(const e of ['wheel','touchmove','keydown','pointerdown'])addEventListener(e,()=>{held=-1},{passive:true});addEventListener('scroll',mark,{passive:true});mark();</script>
+
+<script>document.querySelector('.lang').addEventListener('click',e=>{e.currentTarget.hash=location.hash})</script>
+<script data-goatcounter="https://hzchendou.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

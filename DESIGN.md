@@ -49,6 +49,14 @@
 | `fields` | 多条记录，按栏目写 | `content/projects.md` |
 | `timeline` | 按日期排列的事件 | `content/milestones.md` |
 
+## 双语
+- 中文在 `content/`，网址不变；英文在 `content/en/`，同名同目录，网址加 `/en/`。默认中文，不按浏览器语言自动跳转（用户要求双语，2026-12-29；做法为 Agent 推断）
+- 页头右侧的语言按钮跳到同一页的另一种语言，并保留当前章节（Agent 推断）
+- 改中文时同一次提交里改英文。两边的章节、状态、链接、组件、表格行数和数字必须一致，英文页不留未翻译的中文，代码除外（lint：`translation`）（Agent 推断）
+- 英文栏目名：Claim、How it works、Evidence、Smallest test、Sources；状态：Not tested、Not reproduced、Partly reproduced、Reproduced（lint：`field-label`、`status`）（Agent 推断）
+- 英文大标题加大词距，手机上的英文卡片更高，避免单词粘连和文字相碰（Agent 推断）
+- 界面文字统一写在 `scripts/build.mjs` 的 `LANG`（Agent 推断）
+
 ## 可用组件
 内容里只用下面这些，不直接写 HTML（lint：`raw-html`、`block`、`unknown-class`、`inline-style`、`css-unused`）。
 
@@ -61,7 +69,7 @@
 - 除 Logo 外，图片还没有样式，需要时先在这里补规范（lint：`image`）（Agent 推断）
 
 ## 内容写法
-- 页面说明 `desc` 最多 60 字（lint：`lede-length`）（Agent 推断）
+- 页面说明 `desc` 最多 60 字，英文最多 140 个字符（lint：`lede-length`）（Agent 推断）
 - 正文只用二级标题，每页一个 h1（lint：`heading`）（Agent 推断）
 - 时间线每行三列：日期、事件、说明；日期写 `MM-DD`，跨天写开始日期，范围放进说明（lint：`timeline-row`）（Agent 推断）
 - 记录页的栏目只用主张、原理、证据、最小实验、来源（lint：`field-label`）（Agent 推断）

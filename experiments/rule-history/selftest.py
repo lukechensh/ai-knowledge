@@ -49,7 +49,9 @@ with tempfile.TemporaryDirectory() as tmp:
     commit(tmp, 'a.py', 'print(4)\n')
     expect(count(tmp, 'a.py:2\na.py:4\n'),
            {'after': 2, 'commits_after_rule': 2,
-            'verdict': '规则写下后仍反复违反，建议写成检查'})
+            'verdict': '规则写下后仍反复违反，建议写成检查',
+            'verdict_en': 'broken repeatedly after the rule was written: '
+                          'write a check'})
     with open(pathlib.Path(tmp, 'a.py'), 'a', encoding='utf-8') as f:
         f.write('print(5)\n')
     expect(count(tmp, 'a.py:5\n'), {'uncommitted': 1, 'after': 0})
