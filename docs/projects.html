@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>代表项目 · AI 验证笔记</title><meta name="description" content="每年先选一个有公开数据、能缩成小实验的项目。这是首批名单，不是完整榜单。">
+<title>代表项目 · AI 验证笔记</title><meta name="description" content="能缩成小实验的代表项目和工具。这是首批名单，不是完整榜单。">
 <link rel="alternate" hreflang="zh-CN" href="https://ai.hzchendou.com/projects.html"><link rel="alternate" hreflang="en" href="https://ai.hzchendou.com/en/projects.html"><link rel="alternate" hreflang="x-default" href="https://ai.hzchendou.com/projects.html">
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="stylesheet" href="./style.css"></head>
 <body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="./"><img src="./logo.png" alt="" width="44" height="44">AI 验证笔记</a><nav aria-label="主导航"><a href="./">索引</a><a href="./papers/skillhone.html">论文</a><a href="./projects.html" aria-current="page">项目</a><a href="./people.html">人物</a><a href="./milestones.html">里程碑</a><a href="./method.html">验证方法</a></nav><a class="lang" href="./en/projects.html" lang="en" hreflang="en" aria-label="Read this page in English">EN</a></header>
-<main id="main" class="fields"><div class="head"><div><h1>代表项目</h1><p class="lede">每年先选一个有公开数据、能缩成小实验的项目。这是首批名单，不是完整榜单。</p></div></div>
+<main id="main" class="fields"><div class="head"><div><h1>代表项目</h1><p class="lede">能缩成小实验的代表项目和工具。这是首批名单，不是完整榜单。</p></div></div>
 <section id="swe-agent"><div class="side"><h2><span class="year">2024</span> <span class="nm">SWE-agent</span></h2><span class="status none"><i aria-hidden="true"></i>未验证</span></div><div class="sec"><div class="field"><p class="k">主张</p><p>语言模型是一类新的软件用户，需要为它专门设计操作界面。</p></div>
 <div class="field"><p class="k">原理</p><p>普通命令行的输出可能过长，编辑出错时反馈也少。SWE-agent 为模型定制了查看、搜索和编辑代码的命令，让它每一步都得到简短、明确的反馈。模型没有变，变的是它能看到和能操作的东西。</p></div>
 <div class="field"><p class="k">证据</p><p>论文报告在 SWE-bench 上一次通过率 12.5%，在 HumanEvalFix 上 87.7%。</p></div>
@@ -21,8 +21,24 @@
 <div class="field"><p class="k">证据</p><p>87 个任务、18 种模型与工具组合，平均通过率从 33.9% 升到 50.5%。最多三个模块的精简技能，优于更大或求全的技能包。</p></div>
 <figure class="bars"><figcaption>平均通过率（%）</figcaption><div class="bar main"><span class="bl">有精选技能</span><span class="track" aria-hidden="true"><i style="width:50.5%"></i></span><span class="bv">50.5</span></div><div class="bar"><span class="bl">无技能</span><span class="track" aria-hidden="true"><i style="width:33.9%"></i></span><span class="bv">33.9</span></div></figure><div class="field"><p class="k">最小实验<small>待运行</small></p><p>同一任务分三组：无技能、精简技能、冗长技能，比较通过率和 token 用量。</p></div>
 <div class="field"><p class="k">来源</p><p><a href="https://arxiv.org/abs/2602.12670">论文</a></p></div>
+</div></section><section id="orca"><div class="side"><h2><span class="year">2026</span> <span class="nm">Orca</span></h2><span class="status none"><i aria-hidden="true"></i>未验证</span></div><div class="sec"><div class="field"><p class="k">主张</p><p>给每个编程 Agent 一份独立的代码目录，多个任务就能同时进行，不会互相改坏文件。</p></div>
+<div class="field"><p class="k">原理</p><p>Orca 是开源的 Agent 工作台，可以运行 Claude Code、Codex 等命令行 Agent。它用 Git 自带的 worktree 功能，为每个任务建立单独的目录和分支。大任务还可以交给一个 Agent 拆分，由它启动其他 Agent 并收回结果。</p></div>
+<ol class="steps"><li><strong>建目录</strong><span>每个任务有自己的分支和文件</span></li><li><strong>分别做</strong><span>各个 Agent 只改自己的目录</span></li><li><strong>看差异</strong><span>逐个检查改动，再退回修改</span></li><li><strong>合并</strong><span>改到同一处时，仍要处理冲突</span></li></ol><div class="field"><p class="k">证据</p><p>官方文档说明了隔离方式。我们看过的项目说明和三篇文档里，没有并行后更快或质量更好的对照数据。</p></div>
+<div class="field"><p class="k">最小实验</p><p>我们用下面的 Git 命令检查了隔离的边界，没有测试 Orca 本身，也没有测试 Agent 的效率。结果是：三个目录里的文件互不影响；<code>.env</code> 这类被 Git 忽略的文件不会带过去；两边改同一行，合并时仍然冲突。</p></div>
+<p>所以拆任务时，先确认各任务不改同一处代码。缺少的本地配置可以写进 Orca 的 <code>.worktreeinclude</code>，创建目录时会复制过去。在同一台电脑上运行时，端口和数据库也不会因为换了目录而分开，需要另外设置。</p>
+<figure class="prompt"><figcaption><span><strong>检查独立目录隔离了什么</strong>已在 macOS 测试，在终端运行，不调用模型</span><button type="button" data-goatcounter-click="copy/检查独立目录隔离了什么" data-goatcounter-title="复制: 检查独立目录隔离了什么">复制</button></figcaption><pre tabindex="0" aria-label="检查独立目录隔离了什么">cd "$(mktemp -d)" &amp;&amp; git init -q -b main app &amp;&amp; cd app
+git config user.name test &amp;&amp; git config user.email test@example.com
+echo ".env" &gt; .gitignore; echo "KEY=demo" &gt; .env; echo "red" &gt; color.txt
+git add . &amp;&amp; git commit -qm init
+git worktree add -q ../w1 -b w1 &amp;&amp; git worktree add -q ../w2 -b w2
+echo "blue" &gt; ../w1/color.txt; echo "green" &gt; ../w2/color.txt
+echo "1. 三个目录的内容，应为 red blue green"; cat color.txt ../w1/color.txt ../w2/color.txt
+echo "2. 查找 .env，应提示文件不存在"; ls ../w1/.env
+git -C ../w1 commit -qam w1; git -C ../w2 commit -qam w2
+echo "3. 合并两个分支，应出现 CONFLICT"; git merge -q w1; git merge w2</pre></figure><div class="field"><p class="k">来源</p><p><a href="https://orca.dev">官网</a> · <a href="https://github.com/stablyai/orca">代码</a> · <a href="https://orca.dev/docs/model/worktrees">独立目录</a> · <a href="https://orca.dev/docs/cli/orchestration">多 Agent 协作</a> · <a href="https://orca.dev/docs/ways-to-run">运行方式</a></p></div>
 </div></section></main>
-<footer>更新于 2026-12-28。没有做过实验的内容一律标为「未验证」。<br>本站用 <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> 统计访问和按钮点击。</footer>
-
+<footer>更新于 2026-12-31。没有做过实验的内容一律标为「未验证」。<br>本站用 <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> 统计访问和按钮点击。</footer>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',async()=>{const pre=b.closest('.prompt').querySelector('pre');let done=true;try{await navigator.clipboard.writeText(pre.textContent)}catch{getSelection().selectAllChildren(pre);done=false}b.textContent=done?'已复制':'已选中，请手动复制';setTimeout(()=>{b.textContent='复制'},2500)}));</script>
 <script>document.querySelector('.lang').addEventListener('click',e=>{e.currentTarget.hash=location.hash})</script>
 <script data-goatcounter="https://hzchendou.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

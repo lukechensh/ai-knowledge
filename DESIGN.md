@@ -61,7 +61,7 @@
 内容里只用下面这些，不直接写 HTML（lint：`raw-html`、`block`、`unknown-class`、`inline-style`、`css-unused`）。
 
 - `sheet`：首页记录纸，只在首页用一次（Agent 推断）
-- `entries`：首页卡片，格式见 `content/index.md`（Agent 推断）
+- `entries`：首页卡片，格式见 `content/index.md`；总数为单数时，最后一张占满整行（Agent 推断）
 - `bars`：条形图，数值 0 到 100，每张图标明满分或单位（lint：`bars`）（Agent 推断）
 - `steps`：流程，最后一步是结果；`arms`：两组对照，右边是对照组（Agent 推断）
 - `prompt`：可复制的提示词，第一行写「标题 | 是否测试过和预计用量」，右侧是黑色复制按钮；长文自动换行，不横向滚动（lint：`prompt`）（用户要求提供提示词，样式为 Agent 推断）

@@ -1,7 +1,8 @@
 ---
 title: 代表项目
-desc: 每年先选一个有公开数据、能缩成小实验的项目。这是首批名单，不是完整榜单。
+desc: 能缩成小实验的代表项目和工具。这是首批名单，不是完整榜单。
 layout: fields
+updated: 2026-12-31
 ---
 <h2 id="swe-agent" data-status="未验证">2024 · SWE-agent</h2>
 
@@ -44,3 +45,38 @@ layout: fields
 **最小实验（待运行）**：同一任务分三组：无技能、精简技能、冗长技能，比较通过率和 token 用量。
 
 **来源**：[论文](https://arxiv.org/abs/2602.12670)
+
+<h2 id="orca" data-status="未验证">2026 · Orca</h2>
+
+**主张**：给每个编程 Agent 一份独立的代码目录，多个任务就能同时进行，不会互相改坏文件。
+
+**原理**：Orca 是开源的 Agent 工作台，可以运行 Claude Code、Codex 等命令行 Agent。它用 Git 自带的 worktree 功能，为每个任务建立单独的目录和分支。大任务还可以交给一个 Agent 拆分，由它启动其他 Agent 并收回结果。
+
+```steps
+建目录 | 每个任务有自己的分支和文件
+分别做 | 各个 Agent 只改自己的目录
+看差异 | 逐个检查改动，再退回修改
+合并 | 改到同一处时，仍要处理冲突
+```
+
+**证据**：官方文档说明了隔离方式。我们看过的项目说明和三篇文档里，没有并行后更快或质量更好的对照数据。
+
+**最小实验**：我们用下面的 Git 命令检查了隔离的边界，没有测试 Orca 本身，也没有测试 Agent 的效率。结果是：三个目录里的文件互不影响；`.env` 这类被 Git 忽略的文件不会带过去；两边改同一行，合并时仍然冲突。
+
+所以拆任务时，先确认各任务不改同一处代码。缺少的本地配置可以写进 Orca 的 `.worktreeinclude`，创建目录时会复制过去。在同一台电脑上运行时，端口和数据库也不会因为换了目录而分开，需要另外设置。
+
+```prompt
+检查独立目录隔离了什么 | 已在 macOS 测试，在终端运行，不调用模型
+cd "$(mktemp -d)" && git init -q -b main app && cd app
+git config user.name test && git config user.email test@example.com
+echo ".env" > .gitignore; echo "KEY=demo" > .env; echo "red" > color.txt
+git add . && git commit -qm init
+git worktree add -q ../w1 -b w1 && git worktree add -q ../w2 -b w2
+echo "blue" > ../w1/color.txt; echo "green" > ../w2/color.txt
+echo "1. 三个目录的内容，应为 red blue green"; cat color.txt ../w1/color.txt ../w2/color.txt
+echo "2. 查找 .env，应提示文件不存在"; ls ../w1/.env
+git -C ../w1 commit -qam w1; git -C ../w2 commit -qam w2
+echo "3. 合并两个分支，应出现 CONFLICT"; git merge -q w1; git merge w2
+```
+
+**来源**：[官网](https://orca.dev) · [代码](https://github.com/stablyai/orca) · [独立目录](https://orca.dev/docs/model/worktrees) · [多 Agent 协作](https://orca.dev/docs/cli/orchestration) · [运行方式](https://orca.dev/docs/ways-to-run)
